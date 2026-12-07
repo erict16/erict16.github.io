@@ -9,7 +9,7 @@ type Line = {
   who: '' | 'agent' | 'you';
 };
 
-// The real commands, from the Ragdoll Mail command-line guide.
+// The real commands, from the Raymail command-line guide.
 const SCRIPT: Line[] = [
   {
     speed: 34,
@@ -20,17 +20,17 @@ const SCRIPT: Line[] = [
   {
     speed: 13,
     sym: '$',
-    text: 'ragdoll search jane PO-1234 --json',
+    text: 'raymail search jane PO-1234 --json',
     who: 'agent',
   },
-  { speed: 13, sym: '$', text: 'ragdoll thread inbox:1 --json', who: 'agent' },
+  { speed: 13, sym: '$', text: 'raymail thread inbox:1 --json', who: 'agent' },
   {
     speed: 13,
     sym: '$',
-    text: 'ragdoll draft --reply inbox:1 --body reply.html',
+    text: 'raymail draft --reply inbox:1 --body reply.html',
     who: 'agent',
   },
-  { speed: 13, sym: '$', text: 'ragdoll check drafts:2 --reply', who: 'agent' },
+  { speed: 13, sym: '$', text: 'raymail check drafts:2 --reply', who: 'agent' },
   { speed: 0, sym: '', text: 'To:      Jane Doe', who: '' },
   { speed: 0, sym: '', text: 'Subject: Re: Quote for PO-1234', who: '' },
   { ok: true, speed: 0, sym: '', text: 'CHECK OK', who: '' },
@@ -41,7 +41,7 @@ const SCRIPT: Line[] = [
     who: 'agent',
   },
   { speed: 110, sym: '›', text: 'Yes.', who: 'you' },
-  { speed: 13, sym: '$', text: 'ragdoll send drafts:2 --yes', who: 'agent' },
+  { speed: 13, sym: '$', text: 'raymail send drafts:2 --yes', who: 'agent' },
 ];
 
 export default function Terminal() {

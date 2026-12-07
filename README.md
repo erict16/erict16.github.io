@@ -1,10 +1,10 @@
 <p align="center">
-  <a href="https://erict16.github.io/"><img src="docs/hero.webp" width="900" alt="The homepage: the name Eric Tan beside a Ragdoll cat made of thousands of glowing points"></a>
+  <a href="https://erict16.github.io/"><img src="docs/hero.webp" width="900" alt="The homepage: the name Eric Tan beside the Raymail icon made of thousands of glowing points"></a>
 </p>
 
 <h1 align="center">Eric Tan</h1>
 
-<p align="center"><b>My personal site. Small tools that do one job well, with Ragdoll Mail up front.</b></p>
+<p align="center"><b>My personal site. Small tools that do one job well, with Raymail up front.</b></p>
 
 <p align="center">
   <a href="https://github.com/erict16/erict16.github.io/actions/workflows/pages.yml"><img src="https://github.com/erict16/erict16.github.io/actions/workflows/pages.yml/badge.svg" alt="Deploy"></a>
@@ -16,31 +16,31 @@
 
 <p align="center">
   <a href="https://erict16.github.io/"><b>Open the site</b></a> ·
-  <a href="https://erict16.github.io/ragdoll-mail/"><b>Ragdoll Mail</b></a> ·
+  <a href="https://erict16.github.io/raymail/"><b>Raymail</b></a> ·
   <a href="https://github.com/erict16"><b>GitHub</b></a>
 </p>
 
 ## What is on the page
 
-| Part             | What you see                                                                                                                                                       |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Hero**         | About 33,000 points fly in and build the Ragdoll cat. Move the pointer and they move out of the way. Scroll, and they drift apart as dust.                         |
-| **Ragdoll Mail** | The demo film tips up as it comes into view. Below it, three cards you can use: an AI agent replying from the terminal, search as you type, and Send with an Undo. |
-| **More work**    | The Drunken Dragon, the tap-changer 3D viewer, Tuyi, the DWG/DXF File Translator (a drawing whose labels change language), OLTC Selector, TypeBooks and 500 Words. |
-| **Say hello**    | The points gather into a turning sphere beside the mail address.                                                                                                   |
+| Part          | What you see                                                                                                                                                       |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Hero**      | About 30,000 points fly in and build the Raymail icon. Move the pointer and they move out of the way. Scroll, and they drift apart as dust.                        |
+| **Raymail**   | The demo film tips up as it comes into view. Below it, three cards you can use: an AI agent replying from the terminal, search as you type, and Send with an Undo. |
+| **More work** | The Drunken Dragon, the tap-changer 3D viewer, Tuyi, the DWG/DXF File Translator (a drawing whose labels change language), OLTC Selector, TypeBooks and 500 Words. |
+| **Say hello** | The points gather into a turning sphere beside the mail address.                                                                                                   |
 
 <table>
 <tr>
-<td><img src="docs/ragdoll.webp" alt="The Ragdoll Mail cards: a terminal where an agent drafts and checks a reply, a search box with results, and a Send button"></td>
+<td><img src="docs/raymail.webp" alt="The Raymail cards: a terminal where an agent drafts and checks a reply, a search box with results, and a Send button"></td>
 <td><img src="docs/work.webp" alt="The work cards: a tap-changer drawing with English labels, the OLTC type code, a typing practice text and a month of writing days"></td>
 </tr>
 </table>
 
-## How the cat works
+## How the hero icon works
 
-1. `public/static/home/cat.png` is the cat and envelope from the Ragdoll Mail icon, cut free of the background.
-2. Each solid pixel becomes one point, with its own colour.
-3. Every point has three places to be: in the cat, in the dust, and on the sphere. A small shader moves it between them as you scroll. It is one draw call with no 3D library.
+1. `public/static/home/raymail-icon.png` is the Raymail icon on a transparent background.
+2. The bright envelope and the golden star become one point per pixel, with their own colour. The dark tile behind them keeps only a faint scatter, and a thin lavender line traces its rounded edge.
+3. Every point has three places to be: in the icon, in the dust, and on the sphere. A small shader moves it between them as you scroll. It is one draw call with no 3D library.
 4. With no WebGL, the page shows the plain icon. With "reduce motion" turned on, nothing moves.
 
 ## Run it

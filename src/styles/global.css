@@ -58,7 +58,7 @@
   }
 }
 
-/* Warm black, the cream and teal of the Ragdoll Mail icon, one serif for the big lines. */
+/* Warm black, cream and teal, one serif for the big lines. */
 :root {
   --bg: #0f0d0b;
   --card: #171411;
@@ -269,6 +269,17 @@ main,
   font-weight: 600;
 }
 
+/* The same star pill, inside a button. */
+.btn .nav-gh-star {
+  width: 14px;
+  height: 14px;
+}
+
+.btn-gh:hover .nav-gh-star {
+  filter: drop-shadow(0 0 6px rgba(234, 179, 8, 0.55));
+  transform: scale(1.12);
+}
+
 /* ---- buttons */
 .btn {
   display: inline-flex;
@@ -344,27 +355,27 @@ main,
   transform: translate3d(0, calc(var(--hero, 0) * -56px), 0);
 }
 
-.hero-cat {
+.hero-icon {
   position: absolute;
   top: 50%;
   right: max(3vw, calc((100vw - 1200px) / 2 - 40px));
-  width: min(43vw, 76svh, 610px);
-  aspect-ratio: 230 / 189;
+  width: min(38vw, 66svh, 520px);
+  aspect-ratio: 1;
   transform: translateY(-50%);
   pointer-events: none;
 }
 
-.hero-cat::before {
+.hero-icon::before {
   position: absolute;
   background:
     radial-gradient(
-      closest-side at 42% 42%,
-      rgba(214, 165, 123, 0.2),
+      closest-side at 46% 50%,
+      rgba(150, 130, 240, 0.2),
       transparent
     ),
     radial-gradient(
-      closest-side at 50% 78%,
-      rgba(108, 189, 181, 0.2),
+      closest-side at 78% 26%,
+      rgba(240, 200, 110, 0.14),
       transparent
     );
   content: '';
@@ -374,14 +385,13 @@ main,
   animation: rise 2.4s var(--ease) 0.6s both;
 }
 
-.hero-cat img {
+.hero-icon img {
   display: none;
-  width: 60%;
-  margin: 10% auto 0;
+  width: 100%;
   border-radius: 22%;
 }
 
-.no-webgl .hero-cat img {
+.no-webgl .hero-icon img {
   display: block;
 }
 
@@ -503,12 +513,12 @@ main,
   translate: 0 0;
 }
 
-/* ---- Ragdoll Mail */
-.rag-head {
+/* ---- Raymail */
+.ray-head {
   max-width: 880px;
 }
 
-.rag-name {
+.ray-name {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -518,7 +528,7 @@ main,
   letter-spacing: -0.01em;
 }
 
-.rag-name img {
+.ray-name img {
   border-radius: 11px;
   box-shadow: 0 6px 24px -6px rgba(0, 0, 0, 0.7);
 }
@@ -704,19 +714,19 @@ main,
   text-wrap: pretty;
 }
 
-.rag-grid,
+.ray-grid,
 .work-grid {
   display: grid;
   gap: 20px;
   grid-template-columns: repeat(12, 1fr);
 }
 
-.rag-term {
+.ray-term {
   grid-column: span 7;
   grid-row: span 2;
 }
 
-.rag-side {
+.ray-side {
   grid-column: span 5;
 }
 
@@ -1864,8 +1874,8 @@ html:not(.js) .tuyi-dot {
 
 /* ---- smaller screens */
 @media (max-width: 960px) {
-  .rag-term,
-  .rag-side,
+  .ray-term,
+  .ray-side,
   .work-tavern,
   .work-anatomy,
   .work-tuyi,
@@ -1905,7 +1915,7 @@ html:not(.js) .tuyi-dot {
     padding-bottom: 12svh;
   }
 
-  .hero-cat {
+  .hero-icon {
     top: 12svh;
     right: 50%;
     width: min(88vw, 44svh);

@@ -1,18 +1,18 @@
 // One field of points for the whole page. In the hero the points build the
-// Ragdoll cat from its icon; on scroll they drift apart as dust; at the foot of
+// Raymail icon from raymail-icon.png; on scroll they drift apart as dust; at the foot of
 // the page some of them gather into a turning sphere.
 
 const VERT = `
 precision highp float;
-attribute vec3 aCat;
+attribute vec3 aIcon;
 attribute vec3 aDust;
 attribute vec4 aSphere;
-attribute vec3 aColor;
+attribute vec4 aColor;
 attribute vec4 aRand;
 uniform vec2 uRes;
 uniform float uDpr;
 uniform float uTime;
-uniform vec3 uCat;
+uniform vec3 uIcon;
 uniform vec3 uSphere;
 uniform float uA;
 uniform float uB;
@@ -40,8 +40,8 @@ void main() {
   ) * (12.0 + 30.0 * aDust.z);
   dust = mod(dust, span) - 80.0;
 
-  // cat: a shallow relief that leans with the pointer
-  vec3 c = aCat;
+  // icon: a shallow relief that leans with the pointer
+  vec3 c = aIcon;
   c.z += sin(c.x * 9.0 - uTime * 1.2) * 0.012;
   c.xy += vec2(
     sin(uTime * 1.3 + aRand.x * 40.0),
@@ -51,7 +51,7 @@ void main() {
   float cz = -c.x * sin(uTilt.x) + c.z * cos(uTilt.x);
   float cy = c.y * cos(uTilt.y) - cz * sin(uTilt.y);
   cz = c.y * sin(uTilt.y) + cz * cos(uTilt.y);
-  vec2 cat = uCat.xy + vec2(cx, cy) / (1.0 - cz * 0.7) * uCat.z;
+  vec2 icon = uIcon.xy + vec2(cx, cy) / (1.0 - cz * 0.7) * uIcon.z;
 
   // sphere
   float ang = uTime * 0.32;
@@ -60,11 +60,11 @@ void main() {
   s.yz = vec2(s.y * cos(0.4) - s.z * sin(0.4), s.y * sin(0.4) + s.z * cos(0.4));
   vec2 sph = uSphere.xy + s.xy * uSphere.z * (1.0 + s.z * 0.14);
 
-  vec2 pos = mix(dust, cat, a);
+  vec2 pos = mix(dust, icon, a);
   pos = mix(pos, sph, b);
 
   // a sideways swing while a point is on its way
-  vec2 way = cat - dust;
+  vec2 way = icon - dust;
   vec2 side = vec2(-way.y, way.x) / (length(way) + 0.001);
   pos += side * sin(3.14159 * a) * (aRand.z - 0.5) * 260.0;
 
@@ -84,9 +84,9 @@ void main() {
   vec3 dustColor = mix(vec3(0.95, 0.91, 0.84), tint, step(0.6, aRand.w));
   float twinkle = 0.75 + 0.25 * sin(uTime * (0.6 + aRand.x) + aRand.y * 30.0);
   float dustAlpha = pow(aRand.y, 6.0) * 0.62 * twinkle;
-  vColor = mix(dustColor, aColor, a);
+  vColor = mix(dustColor, aColor.rgb, a);
   vColor = mix(vColor, vec3(0.93, 0.89, 0.82), b);
-  vAlpha = mix(dustAlpha, 1.0, a);
+  vAlpha = mix(dustAlpha, aColor.a, a);
   vAlpha = mix(vAlpha, 0.25 + 0.75 * depth, b);
 
   vec2 clip = pos / uRes * 2.0 - 1.0;
@@ -104,7 +104,7 @@ void main() {
 }
 `;
 
-const SOURCE = '/static/home/cat.png';
+const SOURCE = '/static/home/raymail-icon.png';
 const SPHERE_POINTS = 2600;
 const LOOSE_POINTS = 5000;
 
@@ -140,6 +140,110 @@ function readPixels(img: HTMLImageElement) {
   const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
   ctx.drawImage(img, 0, 0);
   return { data: ctx.getImageData(0, 0, width, height).data, height, width };
+}
+
+// Turns the icon into points. The bright envelope and the golden star keep
+// every pixel at full strength; the dark navy tile keeps only a sparse,
+// faint scatter so it does not become a solid blob; a thin lavender line
+// traces the squircle edge.
+function sampleIcon(
+  data: Uint8ClampedArray,
+  width: number,
+  height: number,
+  random: () => number,
+) {
+  const total = width * height;
+  const solid = new Uint8Array(total);
+  const tile = new Uint8Array(total);
+  const peak = new Float32Array(total);
+  for (let i = 0; i < total; i++) {
+    solid[i] = data[i * 4 + 3] > 220 ? 1 : 0;
+    peak[i] = Math.max(data[i * 4], data[i * 4 + 1], data[i * 4 + 2]) / 255;
+  }
+
+  // flood in from the outside through dark pixels: whatever it reaches is
+  // tile, whatever stays closed off by the envelope's bright edge is art
+  const open = (i: number) => !solid[i] || peak[i] < 0.56;
+  const queue = new Int32Array(total);
+  let head = 0;
+  let tail = 0;
+  for (let x = 0; x < width; x++) {
+    for (const i of [x, (height - 1) * width + x]) {
+      if (!tile[i]) {
+        tile[i] = 1;
+        queue[tail++] = i;
+      }
+    }
+  }
+  while (head < tail) {
+    const i = queue[head++];
+    const x = i % width;
+    for (const j of [
+      x > 0 ? i - 1 : -1,
+      x < width - 1 ? i + 1 : -1,
+      i - width,
+      i + width,
+    ]) {
+      if (j >= 0 && j < total && !tile[j] && open(j)) {
+        tile[j] = 1;
+        queue[tail++] = j;
+      }
+    }
+  }
+
+  const keep = new Uint8Array(total);
+  const color = new Float32Array(total * 4);
+  const lift = new Float32Array(total);
+  const set = (i: number, r: number, g: number, b: number, a: number) => {
+    keep[i] = 1;
+    color[i * 4] = Math.min(1, Math.max(0, r));
+    color[i * 4 + 1] = Math.min(1, Math.max(0, g));
+    color[i * 4 + 2] = Math.min(1, Math.max(0, b));
+    color[i * 4 + 3] = a;
+  };
+  const edge = (i: number) => {
+    const x = i % width;
+    const y = (i - x) / width;
+    for (let dy = -2; dy <= 2; dy++) {
+      for (let dx = -2; dx <= 2; dx++) {
+        if (dx * dx + dy * dy > 4) continue;
+        const xx = x + dx;
+        const yy = y + dy;
+        if (xx < 0 || yy < 0 || xx >= width || yy >= height) return true;
+        if (!solid[yy * width + xx]) return true;
+      }
+    }
+    return false;
+  };
+
+  for (let i = 0; i < total; i++) {
+    if (!solid[i]) continue;
+    const r = data[i * 4] / 255;
+    const g = data[i * 4 + 1] / 255;
+    const b = data[i * 4 + 2] / 255;
+    if (r > 0.45 && r > b + 0.15 && g > b) {
+      // the star: warm gold, a touch brighter, lifted towards the viewer
+      set(i, r * 1.1 + 0.05, g * 1.05 + 0.03, b * 0.8, 1);
+      lift[i] = 0.05;
+    } else if (edge(i)) {
+      set(i, 0.72, 0.68, 0.98, 0.9);
+    } else if (!tile[i]) {
+      // the envelope: a little more contrast so the flap lines read
+      const w = smooth(0.52, 0.62, peak[i]);
+      set(
+        i,
+        (r - 0.5) * 1.25 + 0.56,
+        (g - 0.5) * 1.25 + 0.56,
+        (b - 0.5) * 1.25 + 0.56,
+        0.55 + 0.45 * w,
+      );
+      lift[i] = 0.02 + (r + g + b - 1.5) * 0.012;
+    } else if (random() < 0.12) {
+      set(i, r * 1.4, g * 1.4, b * 1.4, 0.35);
+      lift[i] = -0.02;
+    }
+  }
+  return { color, keep, lift };
 }
 
 export function startParticles(canvas: HTMLCanvasElement) {
@@ -178,16 +282,17 @@ export function startParticles(canvas: HTMLCanvasElement) {
     const { data, height, width } = readPixels(img);
     const random = seeded(7);
     const small = window.innerWidth < 720;
+    const look = sampleIcon(data, width, height, random);
     const picked: number[] = [];
     for (let i = 0; i < width * height; i++) {
-      if (data[i * 4 + 3] > 220 && (!small || random() < 0.5)) picked.push(i);
+      if (look.keep[i] && (!small || random() < 0.5)) picked.push(i);
     }
     const formed = picked.length;
     const count = formed + (small ? LOOSE_POINTS / 2 : LOOSE_POINTS);
-    const cat = new Float32Array(count * 3);
+    const icon = new Float32Array(count * 3);
     const dust = new Float32Array(count * 3);
     const sphere = new Float32Array(count * 4);
-    const color = new Float32Array(count * 3);
+    const color = new Float32Array(count * 4);
     const rand = new Float32Array(count * 4);
     const sphereShare = SPHERE_POINTS / formed;
 
@@ -197,7 +302,7 @@ export function startParticles(canvas: HTMLCanvasElement) {
       dust[n * 3 + 2] = random();
       for (let k = 0; k < 4; k++) rand[n * 4 + k] = random();
       if (n >= formed) {
-        // loose dust: it never joins the cat, so the page is never empty
+        // loose dust: it never joins the icon, so the page is never empty
         rand[n * 4] = 9;
         rand[n * 4 + 1] = 0.55 + rand[n * 4 + 1] * 0.45;
         continue;
@@ -205,19 +310,16 @@ export function startParticles(canvas: HTMLCanvasElement) {
       const i = picked[n];
       const px = i % width;
       const py = (i - px) / width;
-      const r = data[i * 4] / 255;
-      const g = data[i * 4 + 1] / 255;
-      const b = data[i * 4 + 2] / 255;
       const x = (px + random() - 0.5 - width / 2) / width;
       const y = (py + random() - 0.5 - height / 2) / width;
       const dome = Math.max(0, 1 - (x * x + y * y * 1.6) * 5);
-      cat[n * 3] = x;
-      cat[n * 3 + 1] = y;
-      cat[n * 3 + 2] =
-        dome * 0.12 + (r + g + b - 1.5) * 0.012 + random() * 0.01;
-      color[n * 3] = r;
-      color[n * 3 + 1] = g;
-      color[n * 3 + 2] = b;
+      icon[n * 3] = x;
+      icon[n * 3 + 1] = y;
+      icon[n * 3 + 2] = dome * 0.12 + look.lift[i] + random() * 0.01;
+      color[n * 4] = look.color[i * 4];
+      color[n * 4 + 1] = look.color[i * 4 + 1];
+      color[n * 4 + 2] = look.color[i * 4 + 2];
+      color[n * 4 + 3] = look.color[i * 4 + 3];
       if (random() < sphereShare) {
         const z = random() * 2 - 1;
         const turn = random() * Math.PI * 2;
@@ -246,19 +348,19 @@ export function startParticles(canvas: HTMLCanvasElement) {
       gl.enableVertexAttribArray(at);
       gl.vertexAttribPointer(at, size, gl.FLOAT, false, 0, 0);
     };
-    attribute('aCat', cat, 3);
+    attribute('aIcon', icon, 3);
     attribute('aDust', dust, 3);
     attribute('aSphere', sphere, 4);
-    attribute('aColor', color, 3);
+    attribute('aColor', color, 4);
     attribute('aRand', rand, 4);
 
     const uniform = (name: string) => gl.getUniformLocation(program, name);
     const u = {
       a: uniform('uA'),
       b: uniform('uB'),
-      cat: uniform('uCat'),
       cell: uniform('uCell'),
       dpr: uniform('uDpr'),
+      icon: uniform('uIcon'),
       pointer: uniform('uPointer'),
       res: uniform('uRes'),
       scroll: uniform('uScroll'),
@@ -272,7 +374,7 @@ export function startParticles(canvas: HTMLCanvasElement) {
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     gl.clearColor(15 / 255, 13 / 255, 11 / 255, 1);
 
-    const catBox = document.querySelector<HTMLElement>('[data-cat]');
+    const iconBox = document.querySelector<HTMLElement>('[data-icon]');
     const sphereBox = document.querySelector<HTMLElement>('[data-sphere]');
     const now = { a: reduce ? 1 : 0, b: 0, on: 0, tiltX: 0, tiltY: 0 };
     const at = { x: -9999, y: -9999 };
@@ -301,7 +403,7 @@ export function startParticles(canvas: HTMLCanvasElement) {
 
       const view = window.innerHeight;
       const scroll = window.scrollY;
-      const catRect = catBox?.getBoundingClientRect();
+      const iconRect = iconBox?.getBoundingClientRect();
       const sphereRect = sphereBox?.getBoundingClientRect();
       const wantA = 1 - smooth(0.08, 0.7, scroll / view);
       const wantB = sphereRect
@@ -341,14 +443,14 @@ export function startParticles(canvas: HTMLCanvasElement) {
       gl.uniform1f(u.scroll, scroll);
       gl.uniform2f(u.tilt, now.tiltX, now.tiltY);
       gl.uniform3f(u.pointer, at.x, at.y, now.on);
-      if (catRect) {
+      if (iconRect) {
         gl.uniform3f(
-          u.cat,
-          catRect.left + catRect.width / 2,
-          catRect.top + catRect.height / 2,
-          catRect.width,
+          u.icon,
+          iconRect.left + iconRect.width / 2,
+          iconRect.top + iconRect.height / 2,
+          iconRect.width,
         );
-        gl.uniform1f(u.cell, (catRect.width / width) * (small ? 1.4 : 1));
+        gl.uniform1f(u.cell, (iconRect.width / width) * (small ? 1.4 : 1));
       }
       if (sphereRect) {
         gl.uniform3f(
