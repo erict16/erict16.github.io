@@ -1,132 +1,83 @@
 import { prefersReducedMotion, useInView } from '@/lib/useInView';
 import { useEffect, useRef, useState } from 'react';
 
-type Lang = 'de' | 'en' | 'es' | 'fr';
-
-interface Label {
-  anchor: 'end' | 'start';
-  // the point on the drawing, then where the text sits
-  px: number;
-  py: number;
-  text: Record<Lang, string>;
-  tx: number;
-  ty: number;
+interface Note {
+  anchor: 'middle' | 'start';
+  en: string;
+  // a point on the part the note belongs to, pinged when it flips
+  pin?: [number, number];
+  size?: 'lg' | 'sm';
+  x: number;
+  y: number;
+  zh: string;
 }
 
-// The loop: English, then Spanish, French, German, and back to English.
-const LANGS: Lang[] = ['en', 'es', 'fr', 'de'];
-
-// Tap-changer terms, as Tuyi's glossary would write them.
-const LABELS: Label[] = [
+// Each note keeps its place on the sheet; only the words change.
+const NOTES: Note[] = [
   {
-    anchor: 'end',
-    px: 152,
-    py: 52,
-    text: {
-      de: 'OLTC-Kopf',
-      en: 'OLTC head',
-      es: 'Cabezal OLTC',
-      fr: 'Tête OLTC',
-    },
-    tx: 128,
-    ty: 52,
+    anchor: 'start',
+    en: '6× MOUNTING HOLE Ø12',
+    pin: [150, 84.6],
+    x: 210,
+    y: 30,
+    zh: '6×安装孔 Ø12',
   },
+  { anchor: 'middle', en: 'FRONT VIEW', x: 118, y: 268, zh: '主视图' },
+  { anchor: 'middle', en: 'OVERALL 480', x: 325, y: 237, zh: '总长 480' },
+  { anchor: 'middle', en: 'SECTION A-A', x: 318, y: 268, zh: 'A-A 剖视' },
   {
-    anchor: 'end',
-    px: 172,
-    py: 118,
-    text: {
-      de: 'Lastumschalter',
-      en: 'Diverter switch',
-      es: 'Ruptor',
-      fr: 'Commutateur',
-    },
-    tx: 128,
-    ty: 118,
+    anchor: 'start',
+    en: 'WELD BEVEL 30°',
+    pin: [400, 104],
+    x: 432,
+    y: 84,
+    zh: '焊接坡口 30°',
   },
+  { anchor: 'start', en: 'FLANGE', size: 'lg', x: 384, y: 281, zh: '法兰盘' },
   {
-    anchor: 'end',
-    px: 162,
-    py: 214,
-    text: { de: 'Wähler', en: 'Tap selector', es: 'Selector', fr: 'Sélecteur' },
-    tx: 128,
-    ty: 214,
+    anchor: 'start',
+    en: 'SCALE 1:5',
+    size: 'sm',
+    x: 384,
+    y: 303,
+    zh: '比例 1:5',
   },
   {
     anchor: 'start',
-    px: 269,
-    py: 36,
-    text: {
-      de: 'Schutzrelais',
-      en: 'Protective relay',
-      es: 'Relé de protección',
-      fr: 'Relais de protection',
-    },
-    tx: 300,
-    ty: 20,
-  },
-  {
-    anchor: 'start',
-    px: 352,
-    py: 52,
-    text: {
-      de: 'Antriebswelle',
-      en: 'Drive shaft',
-      es: 'Eje de mando',
-      fr: 'Arbre de commande',
-    },
-    tx: 300,
-    ty: 132,
-  },
-  {
-    anchor: 'start',
-    px: 436,
-    py: 52,
-    text: {
-      de: 'Winkelgetriebe',
-      en: 'Bevel gearbox',
-      es: 'Reenvío angular',
-      fr: "Renvoi d'angle",
-    },
-    tx: 450,
-    ty: 88,
-  },
-  {
-    anchor: 'start',
-    px: -1,
-    py: -1,
-    text: { de: 'Typ', en: 'Product model', es: 'Modelo', fr: 'Modèle' },
-    tx: 316,
-    ty: 240,
+    en: 'MAT: 304 SS',
+    size: 'sm',
+    x: 454,
+    y: 303,
+    zh: '材质 304不锈钢',
   },
 ];
 
-const NOISE = 'abcdefghijklmnopqrstuvwxyz';
-const FILE = 'CM_outline.dwg';
+const FILE = 'flange_A3.dwg';
+const NOISE = 'ABCDEFGHJKLMNPRSTUVWXYZ0123456789';
 
-// One loop, in milliseconds: a pause, the scan line crosses the drawing,
-// each label scrambles into the next language as the line reaches it, then a hold.
-const SWEEP_FROM = 1100;
-const SWEEP = 2800;
-const X0 = -10;
-const X1 = 570;
-const TYPE = 420;
-const FLASH = 700;
-const LOOP = 7600;
+// One loop, in milliseconds: the Chinese sheet rests, the scan line crosses
+// it and each note decodes into English as the line reaches it, the English
+// sheet rests, then it fades back.
+const SWEEP_FROM = 1400;
+const SWEEP = 3200;
+const X0 = -12;
+const X1 = 572;
+const DECODE = 380;
+const FLASH = 650;
+const RESET = 7800;
+const LOOP = 8400;
 
-const beamX = (t: number) =>
-  X0 + (X1 - X0) * Math.min(1, Math.max(0, (t - SWEEP_FROM) / SWEEP));
+const CHAR = { lg: 8.4, md: 7.2, sm: 6.6 };
 
-// When the scan line reaches the left edge of the label.
-const startOf = (label: Label, lang: Lang) => {
-  const left =
-    label.anchor === 'end'
-      ? label.tx - label.text[lang].length * 6.6
-      : label.tx;
-  return SWEEP_FROM + ((left - X0) / (X1 - X0)) * SWEEP;
+const leftEdge = (note: Note) => {
+  const width = note.en.length * CHAR[note.size ?? 'md'];
+  return note.anchor === 'middle' ? note.x - width / 2 : note.x;
 };
 
-function scrambled(text: string, shown: number) {
+const startOf = (note: Note) =>
+  SWEEP_FROM + ((leftEdge(note) - X0) / (X1 - X0)) * SWEEP;
+
+function decode(text: string, shown: number) {
   let out = text.slice(0, shown);
   for (let i = shown; i < text.length; i++) {
     out +=
@@ -135,9 +86,15 @@ function scrambled(text: string, shown: number) {
   return out;
 }
 
-// A tap-changer outline on a CAD sheet. A scan line crosses it and every
-// label scrambles into the next language, the way Tuyi writes a translation
-// back into a new drawing.
+// Six bolt holes on the pitch circle of the front view.
+const HOLES = Array.from({ length: 6 }, (_, i) => {
+  const angle = (Math.PI / 3) * i - Math.PI / 3;
+  return [118 + 64 * Math.cos(angle), 140 + 64 * Math.sin(angle)];
+});
+
+// A flange drawn as a CAD sheet. A scan line crosses it and every Chinese
+// note turns into English in the same spot, the way Tuyi writes the
+// translation back into a new drawing.
 export default function TuyiDrawing() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref);
@@ -166,22 +123,22 @@ export default function TuyiDrawing() {
     return () => cancelAnimationFrame(frame);
   }, [inView]);
 
-  const round = Math.floor(time / LOOP);
-  const t = still ? 0 : time % LOOP;
-  const from = LANGS[round % LANGS.length];
-  const to = LANGS[(round + 1) % LANGS.length];
-  const x = beamX(t);
+  // Without motion, show the finished English sheet.
+  const t = still ? RESET - 1 : time % LOOP;
+  const x = X0 + (X1 - X0) * Math.min(1, Math.max(0, (t - SWEEP_FROM) / SWEEP));
   const sweeping = !still && t > SWEEP_FROM && t < SWEEP_FROM + SWEEP;
-  const starts = LABELS.map((label) => startOf(label, to));
-  const changedCount = still
-    ? 0
-    : starts.filter((start) => t >= start + TYPE).length;
-  const done = changedCount === LABELS.length;
-  const shown = done ? to : from;
+  const starts = NOTES.map(startOf);
+  const resetting = !still && t >= RESET;
+  const done = !resetting && starts.every((start) => t >= start + DECODE);
 
   return (
     <div
-      className={['tuyi', (inView || still) && 'on', done && 'done']
+      className={[
+        'tuyi',
+        (inView || still) && 'on',
+        done && 'done',
+        resetting && 'reset',
+      ]
         .filter(Boolean)
         .join(' ')}
       ref={ref}
@@ -192,161 +149,187 @@ export default function TuyiDrawing() {
             DWG
           </span>
           <span>
-            <span className="tuyi-prefix" key={shown}>
-              {shown}_
-            </span>
+            {done && (
+              <span className="tuyi-prefix" key="en">
+                en_
+              </span>
+            )}
             {FILE}
           </span>
         </p>
-        <p aria-hidden="true" className="tuyi-pair">
-          <span>{from.toUpperCase()}</span>
-          <i>→</i>
-          <b key={to}>{to.toUpperCase()}</b>
-          <span className="tuyi-count">
-            {changedCount}/{LABELS.length}
-          </span>
+        <p className="tuyi-badge">
+          DWG → DWG
+          <i aria-hidden="true" />
+          No AutoCAD
         </p>
       </div>
 
       <div className="tuyi-sheet">
         <svg
-          aria-label="A tap-changer drawing whose labels Tuyi rewrites in English, Spanish, French and German, one language after another."
+          aria-label="A flange drawing whose Chinese notes Tuyi rewrites in English in the same places: front view, section A-A, mounting holes, overall length, scale and material."
           role="img"
-          viewBox="0 0 560 300"
+          viewBox="0 0 560 320"
         >
           <defs>
             <linearGradient id="tuyi-trail" x1="0" x2="1" y1="0" y2="0">
-              <stop offset="0" stopColor="#6cbdb5" stopOpacity="0" />
-              <stop offset="1" stopColor="#6cbdb5" stopOpacity="0.22" />
+              <stop offset="0" stopColor="#a78bfa" stopOpacity="0" />
+              <stop offset="1" stopColor="#a78bfa" stopOpacity="0.2" />
             </linearGradient>
             <linearGradient id="tuyi-beam" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stopColor="#6cbdb5" stopOpacity="0" />
-              <stop offset="0.2" stopColor="#9fe3dc" />
-              <stop offset="0.8" stopColor="#9fe3dc" />
-              <stop offset="1" stopColor="#6cbdb5" stopOpacity="0" />
+              <stop offset="0" stopColor="#a78bfa" stopOpacity="0" />
+              <stop offset="0.15" stopColor="#e2d9ff" />
+              <stop offset="0.85" stopColor="#e2d9ff" />
+              <stop offset="1" stopColor="#a78bfa" stopOpacity="0" />
             </linearGradient>
+            <pattern
+              height="6"
+              id="tuyi-hatch"
+              patternTransform="rotate(45)"
+              patternUnits="userSpaceOnUse"
+              width="6"
+            >
+              <line className="tuyi-hatch" x1="0" x2="0" y1="0" y2="6" />
+            </pattern>
+            <marker
+              id="tuyi-arrow"
+              markerHeight="6"
+              markerWidth="8"
+              orient="auto-start-reverse"
+              refX="7.5"
+              refY="3"
+            >
+              <path className="tuyi-arrowhead" d="M0 0L8 3L0 6z" />
+            </marker>
           </defs>
 
-          {/* sheet corners */}
+          {/* sheet frame and corner marks */}
+          <rect className="tuyi-frame" height="312" width="552" x="4" y="4" />
           <g aria-hidden="true" className="tuyi-ticks">
-            <path d="M2 18V2h16" />
-            <path d="M542 2h16v16" />
-            <path d="M558 282v16h-16" />
-            <path d="M18 298H2v-16" />
+            <path d="M4 22V4h18" />
+            <path d="M538 4h18v18" />
+            <path d="M556 298v18h-18" />
+            <path d="M22 316H4v-18" />
+          </g>
+
+          {/* centre lines */}
+          <g className="tuyi-center">
+            <line x1="22" x2="214" y1="140" y2="140" />
+            <line x1="118" x2="118" y1="44" y2="236" />
+            <circle cx="118" cy="140" r="64" />
+            <line x1="238" x2="412" y1="140" y2="140" />
           </g>
 
           <g className="tuyi-lines">
-            {/* head, protective relay */}
-            <rect
+            {/* front view: flange, raised face, bore, bolt holes */}
+            <circle
               className="tuyi-body"
-              height="18"
+              cx="118"
+              cy="140"
               pathLength="1"
-              rx="4"
-              width="140"
-              x="152"
-              y="43"
+              r="84"
             />
-            <rect height="14" pathLength="1" rx="2" width="22" x="258" y="29" />
-            {/* diverter switch oil compartment */}
-            <rect
-              className="tuyi-body"
-              height="110"
-              pathLength="1"
-              rx="2"
-              width="100"
-              x="172"
-              y="61"
-            />
-            <line pathLength="1" x1="172" x2="272" y1="92" y2="92" />
-            {/* tap selector cage */}
-            <rect
-              className="tuyi-body"
-              height="96"
-              pathLength="1"
-              rx="2"
-              width="120"
-              x="162"
-              y="171"
-            />
-            {[186, 210, 234, 258].map((cx) => (
-              <line key={cx} pathLength="1" x1={cx} x2={cx} y1="171" y2="267" />
+            <circle cx="118" cy="140" pathLength="1" r="44" />
+            <circle cx="118" cy="140" pathLength="1" r="30" />
+            {HOLES.map(([cx, cy]) => (
+              <circle cx={cx} cy={cy} key={`${cx}`} pathLength="1" r="7.5" />
             ))}
-            {[190, 214, 238, 262].map((cy) =>
-              [186, 210, 234, 258].map((cx) => (
-                <circle
-                  className="tuyi-dot"
-                  cx={cx}
-                  cy={cy}
-                  key={`${cx}${cy}`}
-                  r="3"
-                />
-              )),
-            )}
-            {/* drive shaft and bevel gearbox */}
-            <line pathLength="1" x1="292" x2="424" y1="52" y2="52" />
-            <rect height="24" pathLength="1" rx="3" width="24" x="424" y="40" />
-            <line pathLength="1" x1="436" x2="436" y1="64" y2="150" />
-            {/* a dimension under the cage */}
-            <line
-              className="tuyi-dim"
-              pathLength="1"
-              x1="162"
-              x2="282"
-              y1="286"
-              y2="286"
-            />
-            <line
-              className="tuyi-dim"
-              pathLength="1"
-              x1="162"
-              x2="162"
-              y1="279"
-              y2="293"
-            />
-            <line
-              className="tuyi-dim"
-              pathLength="1"
-              x1="282"
-              x2="282"
-              y1="279"
-              y2="293"
-            />
-            {/* title block */}
+
+            {/* section A-A: plate and pipe neck, cut faces hatched */}
             <rect
-              className="tuyi-block"
-              height="72"
+              className="tuyi-cut"
+              height="168"
               pathLength="1"
-              rx="3"
-              width="244"
-              x="300"
-              y="216"
+              width="18"
+              x="250"
+              y="56"
             />
-            <line
-              className="tuyi-block"
+            <rect
+              className="tuyi-cut"
+              height="12"
               pathLength="1"
-              x1="300"
-              x2="544"
-              y1="254"
-              y2="254"
+              width="132"
+              x="268"
+              y="104"
+            />
+            <rect
+              className="tuyi-cut"
+              height="12"
+              pathLength="1"
+              width="132"
+              x="268"
+              y="164"
+            />
+            <line pathLength="1" x1="250" x2="400" y1="116" y2="116" />
+            <line pathLength="1" x1="250" x2="400" y1="164" y2="164" />
+            {/* weld bevel at the pipe end */}
+            <line pathLength="1" x1="400" x2="394" y1="104" y2="116" />
+            <line pathLength="1" x1="400" x2="394" y1="176" y2="164" />
+          </g>
+
+          {/* bolt holes seen in the section */}
+          <g className="tuyi-hidden">
+            <line x1="250" x2="268" y1="68.5" y2="68.5" />
+            <line x1="250" x2="268" y1="83.5" y2="83.5" />
+            <line x1="250" x2="268" y1="196.5" y2="196.5" />
+            <line x1="250" x2="268" y1="211.5" y2="211.5" />
+          </g>
+
+          {/* dimensions */}
+          <g className="tuyi-dims">
+            <line x1="34" x2="34" y1="134" y2="36" />
+            <line x1="202" x2="202" y1="134" y2="36" />
+            <line
+              markerEnd="url(#tuyi-arrow)"
+              markerStart="url(#tuyi-arrow)"
+              x1="34"
+              x2="202"
+              y1="42"
+              y2="42"
+            />
+            <line x1="250" x2="250" y1="228" y2="250" />
+            <line x1="400" x2="400" y1="182" y2="250" />
+            <line
+              markerEnd="url(#tuyi-arrow)"
+              markerStart="url(#tuyi-arrow)"
+              x1="250"
+              x2="400"
+              y1="244"
+              y2="244"
             />
           </g>
-          <text className="tuyi-num" textAnchor="middle" x="222" y="282">
-            480
+          <text className="tuyi-num" textAnchor="middle" x="118" y="36">
+            Ø420
+          </text>
+
+          {/* leaders */}
+          <g className="tuyi-leaders">
+            <polyline points="150,84.6 200,26 206,26" />
+            <polyline points="400,104 426,80 430,80" />
+          </g>
+
+          {/* title block */}
+          <g className="tuyi-block">
+            <rect height="56" width="176" x="376" y="256" />
+            <line x1="376" x2="552" y1="288" y2="288" />
+            <line x1="446" x2="446" y1="288" y2="312" />
+          </g>
+          <text className="tuyi-dwgno" textAnchor="end" x="544" y="280">
+            TY-0412
           </text>
 
           {sweeping && (
             <g className="tuyi-beam" transform={`translate(${x} 0)`}>
               <rect
                 fill="url(#tuyi-trail)"
-                height="300"
-                width="90"
-                x="-90"
+                height="320"
+                width="96"
+                x="-96"
                 y="0"
               />
               <rect
                 className="tuyi-scan"
                 fill="url(#tuyi-beam)"
-                height="300"
+                height="320"
                 width="1.6"
                 x="-0.8"
                 y="0"
@@ -354,60 +337,44 @@ export default function TuyiDrawing() {
             </g>
           )}
 
-          {LABELS.map((label, index) => {
+          {NOTES.map((note, index) => {
             const start = starts[index];
-            const target = label.text[to];
-            const typed = Math.floor(((t - start) / TYPE) * target.length);
-            const live = !still && t >= start && typed < target.length;
-            const changed = !still && t >= start + TYPE;
-            const flash = changed && t < start + TYPE + FLASH;
-            const text = changed
-              ? target
+            const typed = Math.floor(((t - start) / DECODE) * note.en.length);
+            const english = still || (!resetting && t >= start + DECODE);
+            const live = !still && !resetting && t >= start && !english;
+            const flash = !still && english && t < start + DECODE + FLASH;
+            const text = english
+              ? note.en
               : live
-                ? scrambled(target, Math.max(0, typed))
-                : label.text[from];
+                ? decode(note.en, Math.max(0, typed))
+                : note.zh;
             return (
               <g
-                className={['tuyi-label', live && 'live', flash && 'flash']
+                className={[
+                  'tuyi-note',
+                  note.size && `tuyi-${note.size}`,
+                  english && 'en',
+                  live && 'live',
+                  flash && 'flash',
+                ]
                   .filter(Boolean)
                   .join(' ')}
-                key={label.text.en}
+                key={note.en}
               >
-                {label.px >= 0 && (
-                  <>
-                    <polyline
-                      points={`${label.px},${label.py} ${
-                        label.anchor === 'end' ? label.tx + 8 : label.tx - 8
-                      },${label.ty - 4}`}
-                    />
-                    {flash && (
-                      <circle
-                        className="tuyi-ping"
-                        cx={label.px}
-                        cy={label.py}
-                        r="10"
-                      />
-                    )}
-                    <circle
-                      className="tuyi-pin"
-                      cx={label.px}
-                      cy={label.py}
-                      r="2.6"
-                    />
-                  </>
+                {note.pin && flash && (
+                  <circle
+                    className="tuyi-ping"
+                    cx={note.pin[0]}
+                    cy={note.pin[1]}
+                    r="10"
+                  />
                 )}
-                <text textAnchor={label.anchor} x={label.tx} y={label.ty}>
+                <text textAnchor={note.anchor} x={note.x} y={note.y}>
                   {text}
                 </text>
               </g>
             );
           })}
-          <text className="tuyi-meta" textAnchor="end" x="530" y="240">
-            A3 · 1:20
-          </text>
-          <text className="tuyi-model" x="316" y="276">
-            CMIII-500Y/72.5B-10193W
-          </text>
         </svg>
       </div>
     </div>

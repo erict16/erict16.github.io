@@ -11,13 +11,6 @@ export const projects = {
     href: 'https://oltc-anatomy.vercel.app',
     title: 'Tap changers, part by part',
   },
-  selector: {
-    description:
-      'Give it a transformer’s size and voltage. It tells you which tap changer to order: the smallest one that does the job.',
-    href: 'https://oltc-selector.vercel.app/',
-    title: 'OLTC Selector',
-  },
-
   tavern: {
     description:
       'Texas Hold’em in 3D against five tavern regulars who learn how you play. Every model, sound and song is made by code.',
@@ -35,10 +28,5 @@ export const projects = {
       'Retype 75+ classic books page by page, or import your own EPUB. Track WPM and accuracy.',
     href: 'https://typebooks.vercel.app',
     title: 'TypeBooks',
-  },
-  words: {
-    description: 'Private daily writing. Five hundred words a day.',
-    href: 'https://500words-ink.vercel.app',
-    title: '500 Words',
   },
 };

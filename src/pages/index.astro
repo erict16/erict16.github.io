@@ -1,27 +1,31 @@
 ---
+import AgentChat from '@/components/AgentChat';
 import Card from '@/components/Card.astro';
 import CardText from '@/components/CardText.astro';
 import Logo from '@/components/Logo.astro';
+import PrivacyCard from '@/components/PrivacyCard.astro';
 import RaymailDemo from '@/components/RaymailDemo';
 import SearchDemo from '@/components/SearchDemo';
-import Terminal from '@/components/Terminal';
 import TuyiDrawing from '@/components/TuyiDrawing';
-import TypeCode from '@/components/TypeCode';
 import TypingBook from '@/components/TypingBook';
-import UndoSend from '@/components/UndoSend';
 import { projects, raymail } from '@/data/projects';
 import Base from '@/layouts/Base.astro';
 import { EMAIL, GITHUB, LINKEDIN } from '@/lib/site';
-import { ArrowDownIcon, ArrowUpRightIcon } from '@heroicons/react/24/outline';
-import { CheckIcon } from '@heroicons/react/24/solid';
+import {
+  ArrowDownIcon,
+  ArrowUpRightIcon,
+  CheckIcon,
+  Square2StackIcon,
+} from '@heroicons/react/24/outline';
 
 const NAME = 'Eric Tan';
-const DAYS_DONE = 17;
 // The gap is a no-break space, so it keeps its width.
 const LETTERS = [...NAME].map((letter) => (letter === ' ' ? ' ' : letter));
-const { anatomy, selector, tavern, tuyi, typebooks, words } = projects;
+const { anatomy, tavern, tuyi, typebooks } = projects;
 
 const delay = (step: number) => ({ '--d': `${step * 90}ms` });
+// Outside links open in a new tab.
+const out = { rel: 'noopener noreferrer', target: '_blank' };
 
 const FALLBACK_STARS = 12;
 const FALLBACK_RAYMAIL_STARS = 10;
@@ -101,6 +105,7 @@ const { raymail: initialRaymailStars, total: initialStars } =
           class="nav-gh"
           data-total-stars
           href={GITHUB}
+          {...out}
           title="Total stars across all GitHub repositories"
         >
           <Logo name="github" />
@@ -172,7 +177,7 @@ const { raymail: initialRaymailStars, total: initialStars } =
             replies. Nothing is sent until you press Send.
           </p>
           <div class="actions" data-reveal style={delay(3)}>
-            <a class="btn primary" href={raymail.href}>
+            <a class="btn primary" href={raymail.href} {...out}>
               Get Raymail
               <ArrowUpRightIcon aria-hidden="true" />
             </a>
@@ -181,6 +186,7 @@ const { raymail: initialRaymailStars, total: initialStars } =
               class="btn btn-gh"
               data-repo-stars="erict16/raymail"
               href={raymail.github}
+              {...out}
             >
               <Logo name="github" />
               Source
@@ -197,8 +203,8 @@ const { raymail: initialRaymailStars, total: initialStars } =
         <RaymailDemo client:load />
 
         <div class="ray-grid">
-          <Card class="ray-term" step={0}>
-            <Terminal client:load />
+          <Card class="ray-chat" step={0}>
+            <AgentChat client:load />
             <CardText text="Each reply is saved as a draft and checked. It goes out only after you say yes.">
               Agents draft. You send.
             </CardText>
@@ -209,10 +215,10 @@ const { raymail: initialRaymailStars, total: initialStars } =
               Search that finds the mail.
             </CardText>
           </Card>
-          <Card class="ray-side" step={2}>
-            <UndoSend client:load />
-            <CardText text="You have up to 30 seconds to take a mail back.">
-              Hard to send a mistake.
+          <Card class="ray-side ray-direct" step={2}>
+            <PrivacyCard />
+            <CardText text="No Electron bloat. No cloud proxy. Straight from your computer to your mail server.">
+              14 MB. Zero middlemen.
             </CardText>
           </Card>
         </div>
@@ -255,67 +261,20 @@ const { raymail: initialRaymailStars, total: initialStars } =
               {anatomy.title}
             </CardText>
           </Card>
-          <Card class="work-words" href={words.href} step={0}>
-            <div class="visual">
-              <div class="words-meta">
-                <span>17-day streak</span>
-                <b>8,500 words</b>
-              </div>
-              <div aria-hidden="true" class="days">
-                {Array.from({ length: 28 }, (_, day) => (
-                  <i
-                    class={
-                      day < DAYS_DONE
-                        ? 'done'
-                        : day === DAYS_DONE
-                          ? 'today'
-                          : ''
-                    }
-                    style={{ '--i': day }}
-                  >
-                    {day < DAYS_DONE && <CheckIcon />}
-                  </i>
-                ))}
-              </div>
-            </div>
-            <CardText arrow text={words.description}>
-              {words.title}
-            </CardText>
-          </Card>
-          <Card
-            class="work-selector"
-            href={selector.href}
-            interactive
-            label={selector.title}
-            step={1}
-          >
-            <div class="visual">
-              <TypeCode client:load />
-            </div>
-            <CardText arrow text={selector.description}>
-              {selector.title}
-            </CardText>
-          </Card>
-          <Card class="work-tuyi" href={tuyi.href} step={0}>
-            <div class="visual">
-              <TuyiDrawing client:load />
-            </div>
-            <CardText arrow text={tuyi.description}>
-              {tuyi.title}
-            </CardText>
-          </Card>
-          <Card
-            class="work-typebooks"
-            href={typebooks.href}
-            interactive
-            label={typebooks.title}
-            step={1}
-          >
+          <Card class="work-typebooks" href={typebooks.href} step={0}>
             <div class="visual">
               <TypingBook client:load />
             </div>
             <CardText arrow text={typebooks.description}>
               {typebooks.title}
+            </CardText>
+          </Card>
+          <Card class="work-tuyi" href={tuyi.href} step={1}>
+            <div class="visual">
+              <TuyiDrawing client:load />
+            </div>
+            <CardText arrow text={tuyi.description}>
+              {tuyi.title}
             </CardText>
           </Card>
         </div>
@@ -330,22 +289,36 @@ const { raymail: initialRaymailStars, total: initialStars } =
           <h2 class="display" data-reveal>
             Say <em>hello</em>.
           </h2>
-          <a class="mail" data-reveal href={`mailto:${EMAIL}`} style={delay(1)}>
-            {EMAIL}
-          </a>
+          <div class="mail-row" data-reveal style={delay(1)}>
+            <a class="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <button
+              aria-label="Copy email address"
+              class="copy"
+              data-copy={EMAIL}
+              title="Copy email address"
+              type="button"
+            >
+              <span aria-hidden="true" class="copy-icons">
+                <span class="copy-idle"><Square2StackIcon /></span>
+                <span class="copy-done"><CheckIcon /></span>
+              </span>
+              <span aria-hidden="true" class="copy-note">Copied</span>
+              <span aria-live="polite" class="sr-only" data-copy-status></span>
+            </button>
+          </div>
         </div>
         <div aria-hidden="true" class="contact-sphere" data-sphere></div>
       </div>
       <div class="foot">
-        <p>“What invisible creates visible.”</p>
+        <p>“What is invisible creates the visible.”</p>
         <ul>
           <li>
-            <a aria-label="GitHub" href={GITHUB}>
+            <a aria-label="GitHub" href={GITHUB} {...out}>
               <Logo name="github" />
             </a>
           </li>
           <li>
-            <a aria-label="LinkedIn" href={LINKEDIN}>
+            <a aria-label="LinkedIn" href={LINKEDIN} {...out}>
               <Logo name="linkedin" />
             </a>
           </li>

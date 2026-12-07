@@ -71,11 +71,46 @@ export function startEffects() {
   document.addEventListener('pointermove', onPointer, { passive: true });
   document.addEventListener('pointerout', onPointerOut, { passive: true });
 
+  // the small copy button beside the email: icon turns into a check for a moment
+  const copyTimers = new WeakMap<HTMLElement, number>();
+  const onCopy = async (event: MouseEvent) => {
+    const button = (event.target as HTMLElement).closest<HTMLElement>(
+      '[data-copy]',
+    );
+    if (!button) return;
+    const text = button.dataset.copy ?? '';
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.append(field);
+      field.select();
+      document.execCommand('copy');
+      field.remove();
+    }
+    const note = button.querySelector('[data-copy-status]');
+    if (note) note.textContent = 'Copied';
+    button.classList.add('copied');
+    window.clearTimeout(copyTimers.get(button));
+    copyTimers.set(
+      button,
+      window.setTimeout(() => {
+        button.classList.remove('copied');
+        if (note) note.textContent = '';
+      }, 1800),
+    );
+  };
+  document.addEventListener('click', onCopy);
+
   return () => {
     reveal.disconnect();
     window.removeEventListener('scroll', onScroll);
     window.removeEventListener('resize', onScroll);
     document.removeEventListener('pointermove', onPointer);
     document.removeEventListener('pointerout', onPointerOut);
+    document.removeEventListener('click', onCopy);
   };
 }
