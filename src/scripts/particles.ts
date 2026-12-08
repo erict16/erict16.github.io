@@ -310,7 +310,7 @@ function sampleIcon(data: Uint8ClampedArray, width: number, height: number) {
   // The star is gold, but its top needle fades to a warm near-white that a
   // plain gold test misses, which left the top tip shorter than the bottom.
   // Start from the clearly gold pixels and grow into the bright, warm (never
-  // lavender) pixels touching them, so all four tips come out whole.
+  // blue) pixels touching them, so all four tips come out whole.
   const star = new Uint8Array(total);
   const grow: number[] = [];
   for (let i = 0; i < total; i++) {
@@ -403,27 +403,27 @@ function sampleIcon(data: Uint8ClampedArray, width: number, height: number) {
     }
     const crease = luma[i] - soft[i] > 0.018;
     if (rim || crease) {
-      // the rounded rim and the flap's V fold: bright, crisp, lavender-white
+      // the rounded rim and the flap's V fold: bright, crisp, blue-white
       const lift = rim ? 0 : smooth(0.018, 0.07, luma[i] - soft[i]);
       set(
         i,
         LINE,
-        0.78 + 0.12 * lift,
-        0.74 + 0.14 * lift,
+        0.72 + 0.14 * lift,
+        0.82 + 0.12 * lift,
         1,
         rim ? 0.45 : 0.42 + 0.35 * lift,
       );
       continue;
     }
-    // the body: lavender at the top fading to deep violet, richer than the
+    // the body: light cobalt at the top fading to deep blue, richer than the
     // flat source so it glows when the points pile up
     const y = (i - x) / width / height;
     const deep = smooth(0.3, 0.8, y);
     set(
       i,
       BODY,
-      r * 1.05 + 0.06 - deep * 0.08,
-      g * 0.95 + 0.04 - deep * 0.1,
+      r * 0.96 + 0.02 - deep * 0.06,
+      g * 1.0 + 0.05 - deep * 0.08,
       b * 1.05 + 0.08,
       0.3 + 0.16 * smooth(0.45, 0.9, peak[i]),
     );

@@ -2230,4 +2230,8 @@ html:not(.js) .tuyi-lines line {
   .window {
     transform: none;
   }
+
+  a.card:hover {
+    --s: 1;
+  }
 }

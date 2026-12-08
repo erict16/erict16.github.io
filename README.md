@@ -39,7 +39,7 @@
 ## How the hero icon works
 
 1. `public/static/home/glintmail-icon.png` is the Glintmail icon on a transparent background.
-2. The bright envelope and the golden star become one point per pixel, with their own colour. The dark tile behind them keeps only a faint scatter, and a thin lavender line traces its rounded edge.
+2. The bright envelope and the golden star become one point per pixel, with their own colour. The dark tile behind them keeps only a faint scatter, and a thin blue-white line traces its rounded edge.
 3. Every point has three places to be: in the icon, in the dust, and on the sphere. A small shader moves it between them as you scroll. It is one draw call with no 3D library.
 4. With no WebGL, the page shows the plain icon. With "reduce motion" turned on, nothing moves.
 
