@@ -38,15 +38,15 @@ export default function GlintmailDemo() {
     <div className="stage" data-stage ref={stage}>
       <div className="window">
         <video
-          aria-label="Glintmail in use: an AI agent in a terminal saves a reply to Drafts with the glintmail command, you read it in the app, the agent sends it when you say yes, it shows in Sent, and search finds mail as you type"
+          aria-label="Glintmail in use: you ask an AI agent in its chat window, it saves a reply to Drafts with the glintmail command, you read it in the app, the agent sends it when you say yes, it shows in Sent, and search finds mail as you type"
           autoPlay
           loop
           muted={!sound}
           playsInline
-          poster="/static/home/glintmail-demo.webp?v=2"
+          poster="/static/home/glintmail-demo.webp?v=3"
           preload="metadata"
           ref={video}
-          src="/static/home/glintmail-demo.mp4?v=2"
+          src="/static/home/glintmail-demo.mp4?v=3"
         />
         <button
           aria-label={sound ? 'Turn sound off' : 'Turn sound on'}
