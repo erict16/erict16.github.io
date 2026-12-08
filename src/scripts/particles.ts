@@ -105,12 +105,12 @@ void main() {
   vec2 side = vec2(-way.y, way.x) / (length(way) + 0.001);
   pos += side * sin(3.14159 * a) * (aRand.z - 0.5) * 260.0;
 
-  // the pointer scatters points; uPointer.z springs, so they snap back
+  // the pointer scatters and magnifies points; uPointer.z springs, so they snap back
   vec2 d = pos - uPointer.xy;
   float r = length(d);
-  float reach = 96.0;
+  float reach = 108.0;
   float push = exp(-r * r / (reach * reach)) * uPointer.z * (1.0 - flare);
-  pos += d / (r + 0.001) * push * (20.0 + 64.0 * aRand.w) * (0.3 + 0.7 * max(a, b));
+  pos += d / (r + 0.001) * push * (28.0 + 76.0 * aRand.w) * (0.35 + 0.65 * max(a, b));
 
   // a slow band of light that sweeps across the envelope now and then
   float sweep = fract(uTime / 7.0) * 2.6 - 1.0;
@@ -129,15 +129,16 @@ void main() {
   ) + mote * (2.0 + 3.5 * aRand.w * aRand.w);
   float size = mix(1.0 + 2.4 * aDust.z * aDust.z, iconSize, a);
   size = mix(size, 1.4 + 1.8 * depth, b);
+  size += push * 2.2;
   gl_PointSize = max(1.0, size * uDpr);
 
-  vec3 tint = mix(vec3(0.65, 0.55, 0.98), vec3(0.95, 0.79, 0.49), step(0.5, aRand.z));
-  vec3 dustColor = mix(vec3(0.95, 0.94, 0.98), tint, step(0.6, aRand.w));
+  vec3 tint = mix(vec3(0.30, 0.53, 1.0), vec3(0.84, 0.65, 0.48), step(0.5, aRand.z));
+  vec3 dustColor = mix(vec3(0.95, 0.91, 0.84), tint, step(0.6, aRand.w));
   float twinkle = 0.75 + 0.25 * sin(uTime * (0.6 + aRand.x) + aRand.y * 30.0);
   float dustAlpha = pow(aRand.y, 6.0) * 0.62 * twinkle;
 
-  vec3 iconColor = aColor.rgb + vec3(0.25, 0.22, 0.3) * band * (body + line)
-    + vec3(0.3, 0.3, 0.2) * spark;
+  vec3 iconColor = aColor.rgb + vec3(0.18, 0.28, 0.42) * band * (body + line)
+    + vec3(0.24, 0.30, 0.40) * spark;
   float iconAlpha = aColor.a * (
     body * 0.55 * (1.0 + 0.8 * band) +
     spark * (0.5 + 1.2 * glint + band) +
@@ -145,10 +146,10 @@ void main() {
     star * (0.85 + 0.15 * pulse) +
     flare * (0.7 + 0.3 * pulse) +
     mote * fade
-  ) + push * 0.25;
+  ) + push * 0.35;
 
   vColor = mix(dustColor, iconColor, a);
-  vColor = mix(vColor, vec3(0.91, 0.89, 0.98), b);
+  vColor = mix(vColor, vec3(0.93, 0.89, 0.82), b);
   vAlpha = mix(dustAlpha, iconAlpha, a);
   vAlpha = mix(vAlpha, 0.25 + 0.75 * depth, b);
   vSharp = (line + star + spark) * a;
@@ -616,7 +617,7 @@ export function startParticles(canvas: HTMLCanvasElement) {
     gl.disable(gl.DEPTH_TEST);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
-    gl.clearColor(11 / 255, 10 / 255, 18 / 255, 1);
+    gl.clearColor(15 / 255, 13 / 255, 11 / 255, 1);
 
     const iconBox = document.querySelector<HTMLElement>('[data-icon]');
     const sphereBox = document.querySelector<HTMLElement>('[data-sphere]');
@@ -676,10 +677,10 @@ export function startParticles(canvas: HTMLCanvasElement) {
       at.vOn += ((wantOn - at.on) * 70 - at.vOn * 7) * dt;
       at.on = Math.min(1.4, Math.max(-0.3, at.on + at.vOn * dt));
 
-      // a gentle 3D lean towards the pointer, over a slow idle sway
+      // a 3D lean towards the pointer, over a slow idle sway
       const sway = reduce ? 0 : 1;
-      const leanX = hover && pointer.x >= 0 ? (pointer.x / w - 0.5) * 0.42 : 0;
-      const leanY = hover && pointer.y >= 0 ? (pointer.y / h - 0.5) * -0.26 : 0;
+      const leanX = hover && pointer.x >= 0 ? (pointer.x / w - 0.5) * 0.65 : 0;
+      const leanY = hover && pointer.y >= 0 ? (pointer.y / h - 0.5) * -0.38 : 0;
       const settle = 1 - Math.exp(-dt * 2.6);
       now.tiltX += ((reduce ? 0 : leanX) - now.tiltX) * settle;
       now.tiltY += ((reduce ? 0 : leanY) - now.tiltY) * settle;

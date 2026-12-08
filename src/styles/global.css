@@ -4,13 +4,13 @@
 /* The site's colours and type as Tailwind tokens, so a utility such as
    `text-accent` or `font-serif` matches the hand-written styles below. */
 @theme static {
-  --color-bg: #0b0a12;
-  --color-card: #13111d;
-  --color-text: #f2effa;
-  --color-text-2: #afa9c2;
-  --color-text-3: #77718c;
-  --color-accent: #a78bfa;
-  --color-warm: #f2c97d;
+  --color-bg: #0f0d0b;
+  --color-card: #171411;
+  --color-text: #f3ece2;
+  --color-text-2: #b9ae9f;
+  --color-text-3: #7f766a;
+  --color-accent: #4d88ff;
+  --color-warm: #d6a57b;
   --color-green: #35c27a;
   --font-serif: 'Fraunces', 'Fraunces Fallback';
   --font-sans: 'Inter', 'Inter Fallback';
@@ -58,18 +58,18 @@
   }
 }
 
-/* Midnight indigo, lavender and starlight gold, one serif for the big lines. */
+/* Warm dark gray, cream and neon blue, one serif for the big lines. */
 :root {
-  --bg: #0b0a12;
-  --card: #13111d;
-  --line: rgba(226, 222, 245, 0.1);
-  --line-2: rgba(226, 222, 245, 0.18);
-  --text: #f2effa;
-  --text-2: #afa9c2;
-  --text-3: #77718c;
-  --accent: #a78bfa;
-  --accent-glow: rgba(167, 139, 250, 0.45);
-  --warm: #f2c97d;
+  --bg: #0f0d0b;
+  --card: #171411;
+  --line: rgba(243, 232, 215, 0.1);
+  --line-2: rgba(243, 232, 215, 0.18);
+  --text: #f3ece2;
+  --text-2: #b9ae9f;
+  --text-3: #7f766a;
+  --accent: #4d88ff;
+  --accent-glow: rgba(58, 109, 255, 0.55);
+  --warm: #d6a57b;
   --green: #35c27a;
   --serif: var(--font-serif), 'Iowan Old Style', Georgia, serif;
   --sans:
@@ -101,7 +101,7 @@ body {
 }
 
 ::selection {
-  background: rgba(167, 139, 250, 0.32);
+  background: rgba(77, 136, 255, 0.35);
 }
 
 :focus-visible {
@@ -168,7 +168,7 @@ main,
 
 .nav.scrolled {
   border-bottom-color: var(--line);
-  background: rgba(11, 10, 18, 0.72);
+  background: rgba(15, 13, 11, 0.76);
   -webkit-backdrop-filter: blur(14px) saturate(1.3);
   backdrop-filter: blur(14px) saturate(1.3);
 }
@@ -216,7 +216,7 @@ main,
   padding: 0 12px;
   border: 1px solid var(--line-2);
   border-radius: 999px;
-  background: rgba(226, 222, 245, 0.04);
+  background: rgba(243, 236, 226, 0.04);
   color: var(--text);
   font-size: 13.5px;
   font-weight: 500;
@@ -227,9 +227,9 @@ main,
 }
 
 .nav nav a.nav-gh:hover {
-  border-color: rgba(226, 222, 245, 0.34);
-  background: rgba(226, 222, 245, 0.08);
-  box-shadow: 0 0 0 4px rgba(226, 222, 245, 0.04);
+  border-color: rgba(243, 232, 215, 0.34);
+  background: rgba(243, 236, 226, 0.08);
+  box-shadow: 0 0 0 4px rgba(243, 236, 226, 0.04);
 }
 
 .nav-gh .icon {
@@ -261,7 +261,7 @@ main,
 }
 
 .nav-gh:hover .nav-gh-star {
-  filter: drop-shadow(0 0 6px rgba(242, 201, 125, 0.55));
+  filter: drop-shadow(0 0 6px rgba(214, 165, 123, 0.55));
   transform: scale(1.12);
 }
 
@@ -276,7 +276,7 @@ main,
 }
 
 .btn-gh:hover .nav-gh-star {
-  filter: drop-shadow(0 0 6px rgba(242, 201, 125, 0.55));
+  filter: drop-shadow(0 0 6px rgba(214, 165, 123, 0.55));
   transform: scale(1.12);
 }
 
@@ -289,7 +289,7 @@ main,
   padding: 0 22px;
   border: 1px solid var(--line-2);
   border-radius: 999px;
-  background: rgba(226, 222, 245, 0.04);
+  background: rgba(243, 236, 226, 0.04);
   color: var(--text);
   font-size: 15.5px;
   font-weight: 500;
@@ -301,8 +301,8 @@ main,
 }
 
 .btn:hover {
-  border-color: rgba(226, 222, 245, 0.36);
-  background: rgba(226, 222, 245, 0.08);
+  border-color: rgba(243, 232, 215, 0.36);
+  background: rgba(243, 236, 226, 0.08);
 }
 
 .btn:active {
@@ -318,13 +318,13 @@ main,
 .btn.primary {
   border-color: transparent;
   background: var(--text);
-  color: #0b0a12;
+  color: #15120f;
 }
 
 .btn.primary:hover {
   background: #fff;
   box-shadow:
-    0 0 0 6px rgba(226, 222, 245, 0.08),
+    0 0 0 6px rgba(243, 236, 226, 0.08),
     0 12px 40px -8px var(--accent-glow);
 }
 
@@ -370,18 +370,18 @@ main,
   background:
     radial-gradient(
       closest-side at 72% 28%,
-      rgba(255, 205, 120, 0.13),
+      rgba(214, 165, 123, 0.14),
       transparent 70%
     ),
     radial-gradient(
       closest-side at 47% 52%,
-      rgba(140, 110, 255, 0.2),
-      rgba(110, 80, 220, 0.07) 55%,
+      rgba(58, 109, 255, 0.22),
+      rgba(47, 107, 255, 0.08) 55%,
       transparent
     ),
     radial-gradient(
       closest-side at 50% 50%,
-      rgba(90, 70, 190, 0.08),
+      rgba(34, 86, 245, 0.08),
       transparent
     );
   content: '';
@@ -551,12 +551,12 @@ main,
   background:
     radial-gradient(
       50% 60% at 30% 60%,
-      rgba(167, 139, 250, 0.34),
+      rgba(58, 109, 255, 0.34),
       transparent 70%
     ),
     radial-gradient(
       45% 55% at 72% 50%,
-      rgba(242, 201, 125, 0.26),
+      rgba(214, 165, 123, 0.24),
       transparent 70%
     );
   content: '';
@@ -571,7 +571,7 @@ main,
   border-radius: clamp(10px, 1.4vw, 18px);
   background: #f6f2ec;
   box-shadow:
-    0 0 0 1px rgba(226, 222, 245, 0.16),
+    0 0 0 1px rgba(243, 232, 215, 0.16),
     0 50px 120px -30px rgba(0, 0, 0, 0.9);
   transform: rotateX(calc((1 - var(--p, 1)) * 24deg))
     scale(calc(0.86 + var(--p, 1) * 0.14));
@@ -594,7 +594,7 @@ main,
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: rgba(19, 17, 29, 0.74);
+  background: rgba(21, 18, 15, 0.74);
   color: #fff;
   place-items: center;
   -webkit-backdrop-filter: blur(8px);
@@ -603,7 +603,7 @@ main,
 }
 
 .sound:hover {
-  background: rgba(19, 17, 29, 0.92);
+  background: rgba(21, 18, 15, 0.92);
 }
 
 .sound svg {
@@ -615,6 +615,7 @@ main,
 .card {
   --rx: 0;
   --ry: 0;
+  --s: 1;
   position: relative;
   display: flex;
   overflow: hidden;
@@ -622,10 +623,14 @@ main,
   border: 1px solid var(--line);
   border-radius: 22px;
   background: var(--card);
-  box-shadow: inset 0 1px 0 rgba(226, 222, 245, 0.05);
+  box-shadow: inset 0 1px 0 rgba(243, 232, 215, 0.05);
   isolation: isolate;
   transform: perspective(1100px) rotateX(calc(var(--rx) * 1deg))
-    rotateY(calc(var(--ry) * 1deg));
+    rotateY(calc(var(--ry) * 1deg)) scale(var(--s));
+  transition:
+    transform 0.35s var(--ease),
+    border-color 0.3s var(--ease),
+    box-shadow 0.35s var(--ease);
 }
 
 /* the light under the pointer, and the same light on the border */
@@ -638,22 +643,23 @@ main,
   inset: 0;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.4s;
+  transition: opacity 0.35s var(--ease);
 }
 
 .card::before {
   background: radial-gradient(
-    520px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(226, 222, 245, 0.06),
-    transparent 60%
+    540px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(77, 136, 255, 0.14),
+    rgba(243, 232, 215, 0.04) 42%,
+    transparent 68%
   );
 }
 
 .card::after {
   padding: 1px;
   background: radial-gradient(
-    380px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(167, 139, 250, 0.85),
+    400px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(77, 136, 255, 0.95),
     transparent 65%
   );
   -webkit-mask:
@@ -667,6 +673,18 @@ main,
 }
 
 @media (hover: hover) {
+  .card:hover {
+    border-color: rgba(77, 136, 255, 0.28);
+  }
+
+  a.card:hover {
+    --s: 1.015;
+    box-shadow:
+      inset 0 1px 0 rgba(243, 232, 215, 0.08),
+      0 24px 60px -24px rgba(0, 0, 0, 0.78),
+      0 0 36px -14px rgba(58, 109, 255, 0.28);
+  }
+
   .card:hover::before,
   .card:hover::after {
     opacity: 1;
@@ -753,10 +771,10 @@ main,
   background:
     radial-gradient(
       460px 240px at 88% 0%,
-      rgba(167, 139, 250, 0.08),
+      rgba(77, 136, 255, 0.08),
       transparent 70%
     ),
-    #0e0c16;
+    #12100e;
 }
 
 .chat-bar {
@@ -777,11 +795,11 @@ main,
   border-radius: 7px;
   background: linear-gradient(
     135deg,
-    rgba(167, 139, 250, 0.3),
-    rgba(242, 201, 125, 0.16)
+    rgba(77, 136, 255, 0.28),
+    rgba(214, 165, 123, 0.14)
   );
-  box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.35);
-  color: var(--warm);
+  box-shadow: inset 0 0 0 1px rgba(77, 136, 255, 0.38);
+  color: var(--accent);
   place-items: center;
 }
 
@@ -838,8 +856,8 @@ html:not(.js) .chat-body > li {
   max-width: 84%;
   padding: 7px 14px;
   border-radius: 16px 16px 4px;
-  background: rgba(167, 139, 250, 0.15);
-  box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.24);
+  background: rgba(77, 136, 255, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(77, 136, 255, 0.28);
   color: var(--text);
 }
 
@@ -880,7 +898,7 @@ html:not(.js) .chat-body > li {
   height: 14px;
   flex: none;
   margin: 1px;
-  border: 1.5px solid rgba(167, 139, 250, 0.22);
+  border: 1.5px solid rgba(77, 136, 255, 0.24);
   border-top-color: var(--accent);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
@@ -896,7 +914,7 @@ html:not(.js) .chat-body > li {
   padding: 10px 14px 11px;
   border: 1px solid var(--line-2);
   border-radius: 12px;
-  background: rgba(226, 222, 245, 0.035);
+  background: rgba(243, 232, 215, 0.035);
 }
 
 .chat-draft-head {
@@ -1029,7 +1047,7 @@ html:not(.js) .chat-body > li {
   padding: 0 13px;
   border: 1px solid var(--line-2);
   border-radius: 12px;
-  background: rgba(226, 222, 245, 0.05);
+  background: rgba(243, 232, 215, 0.04);
   transition:
     border-color 0.2s,
     box-shadow 0.2s;
@@ -1037,7 +1055,7 @@ html:not(.js) .chat-body > li {
 
 .search-box:focus-within {
   border-color: var(--accent);
-  box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.16);
+  box-shadow: 0 0 0 4px rgba(77, 136, 255, 0.18);
 }
 
 .search-box svg {
@@ -1121,7 +1139,7 @@ html:not(.js) .chat-body > li {
 
 .search mark {
   border-radius: 3px;
-  background: rgba(167, 139, 250, 0.3);
+  background: rgba(77, 136, 255, 0.3);
   color: inherit;
 }
 
@@ -1163,8 +1181,8 @@ html:not(.js) .chat-body > li {
   height: 44px;
   border: 1px solid var(--line-2);
   border-radius: 13px;
-  background: rgba(226, 222, 245, 0.04);
-  box-shadow: inset 0 1px 0 rgba(226, 222, 245, 0.06);
+  background: rgba(243, 232, 215, 0.04);
+  box-shadow: inset 0 1px 0 rgba(243, 232, 215, 0.06);
   color: var(--text);
   place-items: center;
 }
@@ -1183,9 +1201,9 @@ html:not(.js) .chat-body > li {
   border-radius: 2px;
   background: linear-gradient(
     90deg,
-    rgba(167, 139, 250, 0.14),
-    rgba(167, 139, 250, 0.42) 50%,
-    rgba(167, 139, 250, 0.14)
+    rgba(77, 136, 255, 0.16),
+    rgba(77, 136, 255, 0.48) 50%,
+    rgba(77, 136, 255, 0.16)
   );
 }
 
@@ -1195,8 +1213,8 @@ html:not(.js) .chat-body > li {
   right: 0;
   width: 6px;
   height: 6px;
-  border-top: 1.5px solid rgba(167, 139, 250, 0.55);
-  border-right: 1.5px solid rgba(167, 139, 250, 0.55);
+  border-top: 1.5px solid rgba(77, 136, 255, 0.6);
+  border-right: 1.5px solid rgba(77, 136, 255, 0.6);
   content: '';
   transform: translateY(-50%) rotate(45deg);
 }
@@ -1208,7 +1226,7 @@ html:not(.js) .chat-body > li {
   width: 38px;
   height: 3px;
   border-radius: 3px;
-  background: linear-gradient(90deg, transparent, var(--accent), #ece6ff);
+  background: linear-gradient(90deg, transparent, var(--accent), #dbe8ff);
   box-shadow:
     0 0 12px var(--accent-glow),
     0 0 4px var(--accent);
@@ -1245,8 +1263,8 @@ html:not(.js) .chat-body > li {
   border-radius: 50%;
   background: var(--card);
   box-shadow:
-    inset 0 0 0 1px rgba(242, 201, 125, 0.42),
-    0 0 16px rgba(242, 201, 125, 0.14);
+    inset 0 0 0 1px rgba(214, 165, 123, 0.42),
+    0 0 16px rgba(214, 165, 123, 0.14);
   color: var(--warm);
   place-items: center;
   translate: -50% -50%;
@@ -1270,7 +1288,7 @@ html:not(.js) .chat-body > li {
   padding: 7px 12px;
   border: 1px solid var(--line);
   border-radius: 11px;
-  background: rgba(226, 222, 245, 0.03);
+  background: rgba(243, 232, 215, 0.03);
 }
 
 .direct-stats b {
@@ -1309,12 +1327,12 @@ html:not(.js) .chat-body > li {
   background:
     radial-gradient(
       520px 280px at 22% 30%,
-      rgba(167, 139, 250, 0.12),
+      rgba(77, 136, 255, 0.09),
       transparent 70%
     ),
     radial-gradient(
       420px 240px at 88% 92%,
-      rgba(242, 201, 125, 0.07),
+      rgba(214, 165, 123, 0.05),
       transparent 70%
     ),
     var(--card);
@@ -1324,12 +1342,12 @@ html:not(.js) .chat-body > li {
   background:
     radial-gradient(
       440px 260px at 78% 18%,
-      rgba(242, 201, 125, 0.12),
+      rgba(214, 165, 123, 0.08),
       transparent 70%
     ),
     radial-gradient(
       360px 240px at 12% 90%,
-      rgba(167, 139, 250, 0.07),
+      rgba(77, 136, 255, 0.06),
       transparent 70%
     ),
     var(--card);
@@ -1338,11 +1356,11 @@ html:not(.js) .chat-body > li {
 .shot {
   position: absolute;
   z-index: 0;
-  transition: scale 0.9s var(--ease);
+  transition: scale 0.8s var(--ease);
 }
 
 .card:hover .shot {
-  scale: 1.04;
+  scale: 1.06;
 }
 
 .work-tavern .shot {
@@ -1354,11 +1372,11 @@ html:not(.js) .chat-body > li {
 
 .work-tavern .card-text {
   padding: 96px 28px 28px;
-  background: linear-gradient(transparent, rgba(9, 8, 15, 0.92) 60%);
+  background: linear-gradient(transparent, rgba(15, 13, 11, 0.92) 60%);
 }
 
 .work-anatomy {
-  background: #1b1b1e;
+  background: var(--card);
 }
 
 .work-anatomy .shot {
@@ -1376,7 +1394,7 @@ html:not(.js) .chat-body > li {
 
 .work-anatomy .card-text {
   padding: 76px 28px 28px;
-  background: linear-gradient(transparent, #1b1b1e 55%);
+  background: linear-gradient(transparent, var(--card) 55%);
 }
 
 .visual {
@@ -1386,6 +1404,11 @@ html:not(.js) .chat-body > li {
   flex-direction: column;
   justify-content: center;
   padding: 26px 26px 4px;
+  transition: transform 0.6s var(--ease);
+}
+
+.card:hover .visual {
+  transform: scale(1.015);
 }
 
 /* ---- Tuyi: a flange sheet whose Chinese notes turn into English in place */
@@ -1410,7 +1433,7 @@ html:not(.js) .chat-body > li {
   gap: 8px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(8, 7, 14, 0.66);
+  background: rgba(15, 13, 11, 0.72);
   font-family: var(--mono);
   font-size: 11px;
   white-space: nowrap;
@@ -1424,7 +1447,7 @@ html:not(.js) .chat-body > li {
 .tuyi-file-tag {
   padding: 2px 6px;
   border-radius: 999px;
-  background: rgba(167, 139, 250, 0.14);
+  background: rgba(77, 136, 255, 0.16);
   color: var(--accent);
   font-size: 9px;
   font-weight: 700;
@@ -1439,7 +1462,7 @@ html:not(.js) .chat-body > li {
 
 .tuyi-badge {
   padding: 5px 12px;
-  border-color: rgba(242, 201, 125, 0.24);
+  border-color: rgba(214, 165, 123, 0.24);
   color: var(--warm);
   letter-spacing: 0.02em;
 }
@@ -1462,11 +1485,11 @@ html:not(.js) .chat-body > li {
 .tuyi-sheet {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(167, 139, 250, 0.16);
+  border: 1px solid rgba(77, 136, 255, 0.18);
   border-radius: 12px;
-  background: #0a0916;
+  background: #110f0d;
   box-shadow:
-    inset 0 0 60px rgba(167, 139, 250, 0.05),
+    inset 0 0 60px rgba(77, 136, 255, 0.05),
     0 22px 44px -30px rgba(0, 0, 0, 0.9);
 }
 
@@ -1475,10 +1498,10 @@ html:not(.js) .chat-body > li {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(167, 139, 250, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(167, 139, 250, 0.08) 1px, transparent 1px),
-    linear-gradient(rgba(167, 139, 250, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(167, 139, 250, 0.035) 1px, transparent 1px);
+    linear-gradient(rgba(77, 136, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(77, 136, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(rgba(77, 136, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(77, 136, 255, 0.035) 1px, transparent 1px);
   background-position: center;
   background-size:
     60px 60px,
@@ -1500,27 +1523,27 @@ html:not(.js) .chat-body > li {
 
 .tuyi-frame {
   fill: none;
-  stroke: rgba(226, 222, 245, 0.08);
+  stroke: rgba(243, 232, 215, 0.08);
   stroke-width: 1;
 }
 
 .tuyi-ticks {
   fill: none;
-  stroke: rgba(167, 139, 250, 0.5);
+  stroke: rgba(77, 136, 255, 0.5);
   stroke-linecap: round;
   stroke-width: 1.2;
 }
 
 .tuyi-center {
   fill: none;
-  stroke: rgba(242, 201, 125, 0.38);
+  stroke: rgba(214, 165, 123, 0.38);
   stroke-dasharray: 14 3 2 3;
   stroke-width: 0.8;
 }
 
 .tuyi-lines {
   fill: none;
-  stroke: rgba(226, 222, 245, 0.62);
+  stroke: rgba(243, 232, 215, 0.62);
   stroke-linecap: round;
   stroke-width: 1.3;
   transition: stroke 0.8s;
@@ -1543,7 +1566,7 @@ html:not(.js) .chat-body > li {
 }
 
 .tuyi-lines .tuyi-body {
-  fill: rgba(226, 222, 245, 0.025);
+  fill: rgba(243, 232, 215, 0.025);
 }
 
 .tuyi-lines .tuyi-cut {
@@ -1551,16 +1574,16 @@ html:not(.js) .chat-body > li {
 }
 
 .tuyi-hatch {
-  stroke: rgba(167, 139, 250, 0.45);
+  stroke: rgba(77, 136, 255, 0.45);
   stroke-width: 0.8;
 }
 
 .tuyi.done .tuyi-lines {
-  stroke: rgba(196, 178, 255, 0.85);
+  stroke: rgba(180, 210, 255, 0.88);
 }
 
 .tuyi-hidden {
-  stroke: rgba(226, 222, 245, 0.3);
+  stroke: rgba(243, 232, 215, 0.3);
   stroke-dasharray: 3 2;
   stroke-width: 0.9;
 }
@@ -1568,17 +1591,17 @@ html:not(.js) .chat-body > li {
 .tuyi-dims,
 .tuyi-leaders {
   fill: none;
-  stroke: rgba(167, 139, 250, 0.55);
+  stroke: rgba(77, 136, 255, 0.55);
   stroke-width: 0.8;
 }
 
 .tuyi-arrowhead {
-  fill: rgba(167, 139, 250, 0.75);
+  fill: rgba(77, 136, 255, 0.78);
 }
 
 .tuyi-block {
-  fill: rgba(8, 7, 14, 0.6);
-  stroke: rgba(226, 222, 245, 0.28);
+  fill: rgba(15, 13, 11, 0.65);
+  stroke: rgba(243, 232, 215, 0.26);
   stroke-width: 0.9;
 }
 
@@ -1628,7 +1651,7 @@ html:not(.js) .chat-body > li {
 }
 
 .tuyi-note.flash text {
-  fill: #ece6ff;
+  fill: #dbe8ff;
   filter: drop-shadow(0 0 7px var(--accent));
 }
 
@@ -1728,9 +1751,9 @@ html:not(.js) .tuyi-lines line {
 .tb-book::before,
 .tb-book::after {
   position: absolute;
-  border: 1px solid rgba(242, 201, 125, 0.1);
+  border: 1px solid rgba(243, 232, 215, 0.1);
   border-radius: 4px 14px 14px 4px;
-  background: #15111c;
+  background: #14110f;
   content: '';
   inset: 0;
 }
@@ -1752,7 +1775,7 @@ html:not(.js) .tuyi-lines line {
   flex-direction: column;
   gap: 14px;
   padding: 20px 28px 14px 34px;
-  border: 1px solid rgba(242, 201, 125, 0.18);
+  border: 1px solid rgba(243, 232, 215, 0.15);
   border-radius: 4px 14px 14px 4px;
   background:
     linear-gradient(
@@ -1763,21 +1786,21 @@ html:not(.js) .tuyi-lines line {
     ),
     radial-gradient(
       120% 90% at 70% 0%,
-      rgba(242, 201, 125, 0.06),
+      rgba(214, 165, 123, 0.05),
       transparent 60%
     ),
-    #1a1622;
+    #1b1815;
   box-shadow:
-    inset -1px 0 0 rgba(242, 201, 125, 0.22),
+    inset -1px 0 0 rgba(243, 232, 215, 0.14),
     12px 18px 40px -18px rgba(0, 0, 0, 0.85),
-    0 0 36px -10px rgba(242, 201, 125, 0.14);
+    0 0 36px -10px rgba(77, 136, 255, 0.1);
   transition:
     border-color 0.25s,
     box-shadow 0.25s;
 }
 
 .card:hover .tb-page {
-  border-color: rgba(242, 201, 125, 0.32);
+  border-color: rgba(77, 136, 255, 0.32);
 }
 
 .tb-running {
@@ -1786,8 +1809,8 @@ html:not(.js) .tuyi-lines line {
   justify-content: space-between;
   gap: 12px;
   padding-bottom: 9px;
-  border-bottom: 1px solid rgba(242, 201, 125, 0.16);
-  color: rgba(242, 201, 125, 0.7);
+  border-bottom: 1px solid rgba(243, 232, 215, 0.14);
+  color: rgba(214, 165, 123, 0.72);
   font-family: var(--serif);
   font-size: 11px;
   font-style: italic;
@@ -1809,7 +1832,7 @@ html:not(.js) .tuyi-lines line {
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  color: rgba(175, 169, 194, 0.42);
+  color: rgba(185, 174, 159, 0.42);
   font-family: var(--serif);
   font-size: 18px;
   font-variation-settings:
@@ -1829,12 +1852,12 @@ html:not(.js) .tuyi-lines line {
   font-variation-settings: 'opsz' 72;
   font-weight: 500;
   line-height: 0.82;
-  text-shadow: 0 0 18px rgba(242, 201, 125, 0.35);
+  text-shadow: 0 0 18px rgba(214, 165, 123, 0.32);
 }
 
 .book-done {
-  color: #f6f1ff;
-  text-shadow: 0 0 14px rgba(226, 222, 245, 0.16);
+  color: #f3ece2;
+  text-shadow: 0 0 14px rgba(243, 232, 215, 0.14);
 }
 
 .book .caret {
@@ -1856,10 +1879,10 @@ html:not(.js) .tuyi-lines line {
   width: 2px;
   height: 1.15em;
   border-radius: 1px;
-  background: var(--warm);
+  background: var(--accent);
   box-shadow:
-    0 0 8px var(--warm),
-    0 0 16px rgba(167, 139, 250, 0.6);
+    0 0 8px var(--accent),
+    0 0 16px rgba(77, 136, 255, 0.65);
   content: '';
   animation: blink 1.05s steps(1) infinite;
 }
@@ -1871,7 +1894,7 @@ html:not(.js) .tuyi-lines line {
   justify-content: center;
   margin-top: auto;
   padding-top: 10px;
-  color: rgba(242, 201, 125, 0.6);
+  color: rgba(214, 165, 123, 0.62);
   font-family: var(--serif);
   font-size: 11px;
   font-style: italic;
@@ -1888,12 +1911,12 @@ html:not(.js) .tuyi-lines line {
 
 .tb-folio::before {
   right: 0;
-  background: rgba(242, 201, 125, 0.12);
+  background: rgba(243, 232, 215, 0.12);
 }
 
 .tb-folio i {
   background: linear-gradient(90deg, var(--warm), var(--accent));
-  box-shadow: 0 0 8px rgba(242, 201, 125, 0.5);
+  box-shadow: 0 0 8px rgba(77, 136, 255, 0.45);
   transition: width 0.25s var(--ease);
 }
 
@@ -1942,7 +1965,7 @@ html:not(.js) .tuyi-lines line {
     'opsz' 60;
   font-weight: 300;
   text-decoration: underline;
-  text-decoration-color: rgba(226, 222, 245, 0.25);
+  text-decoration-color: rgba(243, 232, 215, 0.25);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
 }
@@ -1960,7 +1983,7 @@ html:not(.js) .tuyi-lines line {
   padding: 0 10px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(226, 222, 245, 0.02);
+  background: rgba(243, 232, 215, 0.02);
   color: var(--text-3);
   transition:
     color 0.25s,
@@ -1970,7 +1993,7 @@ html:not(.js) .tuyi-lines line {
 
 .copy:hover {
   border-color: var(--line-2);
-  background: rgba(167, 139, 250, 0.08);
+  background: rgba(77, 136, 255, 0.1);
   color: var(--text);
 }
 

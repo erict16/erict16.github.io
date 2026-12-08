@@ -172,14 +172,14 @@ export default function TuyiDrawing() {
         >
           <defs>
             <linearGradient id="tuyi-trail" x1="0" x2="1" y1="0" y2="0">
-              <stop offset="0" stopColor="#a78bfa" stopOpacity="0" />
-              <stop offset="1" stopColor="#a78bfa" stopOpacity="0.2" />
+              <stop offset="0" stopColor="#4d88ff" stopOpacity="0" />
+              <stop offset="1" stopColor="#4d88ff" stopOpacity="0.22" />
             </linearGradient>
             <linearGradient id="tuyi-beam" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stopColor="#a78bfa" stopOpacity="0" />
-              <stop offset="0.15" stopColor="#e2d9ff" />
-              <stop offset="0.85" stopColor="#e2d9ff" />
-              <stop offset="1" stopColor="#a78bfa" stopOpacity="0" />
+              <stop offset="0" stopColor="#4d88ff" stopOpacity="0" />
+              <stop offset="0.15" stopColor="#dbe8ff" />
+              <stop offset="0.85" stopColor="#dbe8ff" />
+              <stop offset="1" stopColor="#4d88ff" stopOpacity="0" />
             </linearGradient>
             <pattern
               height="6"
