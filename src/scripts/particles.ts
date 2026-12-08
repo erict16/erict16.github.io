@@ -1,5 +1,5 @@
 // One field of points for the whole page. In the hero the points build the
-// Raymail envelope and its golden star from raymail-icon.png, floating free
+// Glintmail envelope and its golden star from glintmail-icon.png, floating free
 // in space; on scroll they drift apart as dust; at the foot of the page some
 // of them gather into a turning sphere.
 
@@ -188,7 +188,7 @@ void main() {
 }
 `;
 
-const SOURCE = '/static/home/raymail-icon.png';
+const SOURCE = '/static/home/glintmail-icon.png';
 const SPHERE_POINTS = 2600;
 const LOOSE_POINTS = 5000;
 const MOTES = 220;

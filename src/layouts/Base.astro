@@ -11,7 +11,7 @@ const { noindex = false, title } = Astro.props;
 
 const NAME = 'Eric Tan';
 const DESCRIPTION =
-  'Eric Tan, full-stack dev. I build small tools that do one job well. Maker of Raymail, the mail app your AI agent can use.';
+  'Eric Tan, full-stack dev. I build small tools that do one job well. Maker of Glintmail, the mail app your AI agent can use.';
 const OG_IMAGE = `${SITE_URL}/static/images/og.png`;
 const pageTitle = title ? `${title} | ${NAME}` : NAME;
 const url = new URL(Astro.url.pathname, SITE_URL).href;
@@ -49,7 +49,7 @@ const PRELOAD = [
     />
     <meta
       name="keywords"
-      content="Eric Tan,Raymail,full-stack developer,OLTC"
+      content="Eric Tan,Glintmail,full-stack developer,OLTC"
     />
     <meta name="theme-color" content="#0f0d0b" />
     <meta name="creator" content={NAME} />

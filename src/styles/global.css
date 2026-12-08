@@ -519,7 +519,7 @@ main,
   translate: 0 0;
 }
 
-/* ---- Raymail */
+/* ---- Glintmail */
 .ray-head {
   max-width: 880px;
 }
@@ -747,7 +747,7 @@ main,
   grid-column: span 5;
 }
 
-/* the Raymail cards sit closer, so the three fit in one laptop screen */
+/* the Glintmail cards sit closer, so the three fit in one laptop screen */
 .ray-grid {
   gap: 16px;
 }

@@ -1,7 +1,7 @@
-export const raymail = {
-  github: 'https://github.com/erict16/raymail',
-  href: 'https://erict16.github.io/raymail/',
-  title: 'Raymail',
+export const glintmail = {
+  github: 'https://github.com/erict16/glintmail',
+  href: 'https://erict16.github.io/glintmail/',
+  title: 'Glintmail',
 };
 
 export const projects = {

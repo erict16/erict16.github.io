@@ -101,7 +101,7 @@ export default function AgentChat() {
         <span className="chat-mark">
           <SparklesIcon />
         </span>
-        <span>Raymail agent</span>
+        <span>Glintmail agent</span>
         <i className="chat-live" />
       </div>
       <ol

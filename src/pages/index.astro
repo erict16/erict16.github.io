@@ -4,11 +4,11 @@ import Card from '@/components/Card.astro';
 import CardText from '@/components/CardText.astro';
 import Logo from '@/components/Logo.astro';
 import PrivacyCard from '@/components/PrivacyCard.astro';
-import RaymailDemo from '@/components/RaymailDemo';
+import GlintmailDemo from '@/components/GlintmailDemo';
 import SearchDemo from '@/components/SearchDemo';
 import TuyiDrawing from '@/components/TuyiDrawing';
 import TypingBook from '@/components/TypingBook';
-import { projects, raymail } from '@/data/projects';
+import { projects, glintmail } from '@/data/projects';
 import Base from '@/layouts/Base.astro';
 import { EMAIL, GITHUB, LINKEDIN } from '@/lib/site';
 import {
@@ -28,26 +28,26 @@ const delay = (step: number) => ({ '--d': `${step * 90}ms` });
 const out = { rel: 'noopener noreferrer', target: '_blank' };
 
 const FALLBACK_STARS = 12;
-const FALLBACK_RAYMAIL_STARS = 10;
-const RAYMAIL_REPO = 'raymail';
+const FALLBACK_GLINTMAIL_STARS = 10;
+const GLINTMAIL_REPO = 'glintmail';
 
 interface BuildStars {
-  raymail: number;
+  glintmail: number;
   total: number;
 }
 
 const FALLBACK: BuildStars = {
-  raymail: FALLBACK_RAYMAIL_STARS,
+  glintmail: FALLBACK_GLINTMAIL_STARS,
   total: FALLBACK_STARS,
 };
 
-// One pass over the owner's repos gives both the total and the Raymail count.
+// One pass over the owner's repos gives both the total and the Glintmail count.
 async function getBuildStars(): Promise<BuildStars> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 2500);
   try {
     let total = 0;
-    let raymailStars: number | null = null;
+    let glintmailStars: number | null = null;
     for (let page = 1; page <= 5; page++) {
       const response = await fetch(
         `https://api.github.com/users/erict16/repos?per_page=100&type=owner&page=${page}`,
@@ -65,12 +65,12 @@ async function getBuildStars(): Promise<BuildStars> {
       for (const repo of repos) {
         if (typeof repo.stargazers_count === 'number') {
           total += repo.stargazers_count;
-          if (repo.name === RAYMAIL_REPO) raymailStars = repo.stargazers_count;
+          if (repo.name === GLINTMAIL_REPO) glintmailStars = repo.stargazers_count;
         }
       }
       if (repos.length < 100) break;
     }
-    return { raymail: raymailStars ?? FALLBACK_RAYMAIL_STARS, total };
+    return { glintmail: glintmailStars ?? FALLBACK_GLINTMAIL_STARS, total };
   } catch {
     return FALLBACK;
   } finally {
@@ -78,7 +78,7 @@ async function getBuildStars(): Promise<BuildStars> {
   }
 }
 
-const { raymail: initialRaymailStars, total: initialStars } =
+const { glintmail: initialGlintmailStars, total: initialStars } =
   await getBuildStars();
 ---
 
@@ -98,7 +98,7 @@ const { raymail: initialRaymailStars, total: initialStars } =
         {NAME}
       </a>
       <nav aria-label="Main">
-        <a href="#raymail">Raymail</a>
+        <a href="#glintmail">Glintmail</a>
         <a href="#contact">Contact</a>
         <a
           aria-label={`GitHub, ${initialStars} stars across all repositories`}
@@ -129,7 +129,7 @@ const { raymail: initialRaymailStars, total: initialStars } =
           decoding="async"
           height="256"
           loading="lazy"
-          src="/static/home/raymail-icon.webp"
+          src="/static/home/glintmail-icon.webp"
           style="color:transparent"
           width="256"
         />
@@ -145,7 +145,7 @@ const { raymail: initialRaymailStars, total: initialStars } =
             ))}
           </h1>
           <p class="lead">I build small tools that do one job well.</p>
-          <a class="btn primary" href="#raymail">
+          <a class="btn primary" href="#glintmail">
             See my work
             <ArrowDownIcon aria-hidden="true" />
           </a>
@@ -153,7 +153,7 @@ const { raymail: initialRaymailStars, total: initialStars } =
       </div>
     </section>
 
-    <section class="section" id="raymail">
+    <section class="section" id="glintmail">
       <div class="wrap">
         <div class="ray-head">
           <p class="ray-name" data-reveal>
@@ -162,11 +162,11 @@ const { raymail: initialRaymailStars, total: initialStars } =
               decoding="async"
               height="44"
               loading="lazy"
-              src="/static/home/raymail-icon.webp"
+              src="/static/home/glintmail-icon.webp"
               style="color:transparent"
               width="44"
             />
-            {raymail.title}
+            {glintmail.title}
           </p>
           <h2 class="display" data-reveal style={delay(1)}>
             The mail app your <em>AI agent</em> can use.
@@ -177,15 +177,15 @@ const { raymail: initialRaymailStars, total: initialStars } =
             replies. Nothing is sent until you press Send.
           </p>
           <div class="actions" data-reveal style={delay(3)}>
-            <a class="btn primary" href={raymail.href} {...out}>
-              Get Raymail
+            <a class="btn primary" href={glintmail.href} {...out}>
+              Get Glintmail
               <ArrowUpRightIcon aria-hidden="true" />
             </a>
             <a
-              aria-label={`Source on GitHub, ${initialRaymailStars} stars`}
+              aria-label={`Source on GitHub, ${initialGlintmailStars} stars`}
               class="btn btn-gh"
-              data-repo-stars="erict16/raymail"
-              href={raymail.github}
+              data-repo-stars="erict16/glintmail"
+              href={glintmail.github}
               {...out}
             >
               <Logo name="github" />
@@ -194,13 +194,13 @@ const { raymail: initialRaymailStars, total: initialStars } =
                 <svg aria-hidden="true" class="nav-gh-star" viewBox="0 0 24 24">
                   <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
                 </svg>
-                <b data-star-count>{initialRaymailStars}</b>
+                <b data-star-count>{initialGlintmailStars}</b>
               </span>
             </a>
           </div>
         </div>
 
-        <RaymailDemo client:load />
+        <GlintmailDemo client:load />
 
         <div class="ray-grid">
           <Card class="ray-chat" step={0}>
