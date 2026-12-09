@@ -1,16 +1,27 @@
 ---
 // A card that fades in on scroll. `glow` cards light up under the pointer;
 // `tilt` cards also lean toward it. With `href`, the whole card is one link,
-// and links to other sites open in a new tab.
+// and links to other sites open in a new tab. When `interactive` is true, a
+// stretched link covers the card and its own controls sit above it, so no
+// button ends up inside a link.
 interface Props {
   class: string;
   href?: string;
+  interactive?: boolean;
+  label?: string;
   step: number;
   tilt?: boolean;
 }
 
-const { class: className, href, step, tilt = false } = Astro.props;
-const Tag = href ? 'a' : 'div';
+const {
+  class: className,
+  href,
+  interactive = false,
+  label,
+  step,
+  tilt = false,
+} = Astro.props;
+const Tag = href && !interactive ? 'a' : 'div';
 const external = href !== undefined && /^https?:\/\//.test(href);
 ---
 
@@ -18,10 +29,19 @@ const external = href !== undefined && /^https?:\/\//.test(href);
   class={`card ${className}`}
   data-reveal
   data-spot={tilt ? 'tilt' : 'glow'}
-  href={href}
-  rel={external ? 'noopener noreferrer' : undefined}
+  href={interactive ? undefined : href}
+  rel={external && !interactive ? 'noopener noreferrer' : undefined}
   style={{ '--d': `${step * 90}ms` }}
-  target={external ? '_blank' : undefined}
+  target={external && !interactive ? '_blank' : undefined}
 >
+  {href && interactive && (
+    <a
+      aria-label={label}
+      class="card-cover"
+      href={href}
+      rel={external ? 'noopener noreferrer' : undefined}
+      target={external ? '_blank' : undefined}
+    />
+  )}
   <slot />
 </Tag>

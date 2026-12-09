@@ -11,6 +11,12 @@ export const projects = {
     href: 'https://oltc-anatomy.vercel.app',
     title: 'Tap changers, part by part',
   },
+  selector: {
+    description:
+      'Give it a transformer’s size and voltage. It tells you which tap changer to order: the smallest one that does the job.',
+    href: 'https://oltc-selector.vercel.app/',
+    title: 'OLTC Selector',
+  },
   tavern: {
     description:
       'Texas Hold’em in 3D against five tavern regulars who learn how you play. Every model, sound and song is made by code.',
