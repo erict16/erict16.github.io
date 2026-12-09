@@ -30,7 +30,7 @@ const BEATS: Beat[] = [
   {
     kind: 'draft',
     pause: 380,
-    text: 'Hi Jane, confirming the first batch ships on the 4th…',
+    text: 'Hi Jane,\nConfirming the first batch for PO-1234 ships on the 4th. I will send the tracking number once it leaves the warehouse.\nBest,\nEric',
     work: 0,
   },
   {

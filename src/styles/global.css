@@ -358,8 +358,8 @@ main,
 .hero-cat {
   position: absolute;
   top: 50%;
-  right: max(3vw, calc((100vw - 1200px) / 2 - 40px));
-  width: min(43vw, 76svh, 610px);
+  right: calc(max(3vw, (100vw - 1200px) / 2 - 40px) + 3.5vw);
+  width: min(38vw, 66svh, 520px);
   aspect-ratio: 230 / 189;
   transform: translateY(-50%);
   pointer-events: none;
@@ -735,14 +735,13 @@ main,
 
 .ray-chat {
   grid-column: span 7;
-  grid-row: span 2;
 }
 
 .ray-side {
   grid-column: span 5;
 }
 
-/* the Glintmail cards sit closer, so the three fit in one laptop screen */
+/* the two Glintmail cards sit side by side, the same height */
 .ray-grid {
   gap: 16px;
 }
@@ -954,12 +953,11 @@ html:not(.js) .chat-body > li {
 }
 
 .chat-draft p {
-  margin-top: 4px;
-  overflow: hidden;
+  margin-top: 6px;
   color: var(--text-2);
   font-size: 13px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.5;
+  white-space: pre-line;
 }
 
 .chat-agent {
@@ -1031,6 +1029,9 @@ html:not(.js) .chat-body > li {
 
 /* search */
 .search {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   padding: 16px 18px 0;
 }
 
@@ -1080,14 +1081,17 @@ html:not(.js) .chat-body > li {
 }
 
 .search-list {
-  height: 112px;
+  flex: 1 1 0;
+  min-height: 112px;
   margin-top: 4px;
   overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 28px), transparent);
 }
 
 .search-list li {
   display: grid;
-  height: 56px;
+  height: 68px;
   align-content: center;
   padding: 0 4px;
   border-bottom: 1px solid var(--line);
@@ -1143,169 +1147,16 @@ html:not(.js) .chat-body > li {
   font-size: 14px;
 }
 
-/* direct line: your device to your mail server, nothing between */
-.direct {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: center;
-  gap: 14px;
-  padding: 18px 20px 0;
-}
-
-.direct-path {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.direct-node {
-  display: grid;
-  flex: none;
-  gap: 6px;
-  justify-items: center;
-  color: var(--text-2);
-  font-size: 12px;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.direct-icon {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--line-2);
-  border-radius: 13px;
-  background: rgba(243, 232, 215, 0.04);
-  box-shadow: inset 0 1px 0 rgba(243, 232, 215, 0.06);
-  color: var(--text);
-  place-items: center;
-}
-
-.direct-icon svg {
-  width: 21px;
-  height: 21px;
-  stroke-width: 1.4;
-}
-
-.direct-wire {
-  position: relative;
-  flex: 1;
-  height: 1.5px;
-  margin-top: 21px;
-  border-radius: 2px;
-  background: linear-gradient(
-    90deg,
-    rgba(108, 189, 181, 0.16),
-    rgba(108, 189, 181, 0.48) 50%,
-    rgba(108, 189, 181, 0.16)
-  );
-}
-
-.direct-wire::after {
-  position: absolute;
-  top: 50%;
-  right: 0;
-  width: 6px;
-  height: 6px;
-  border-top: 1.5px solid rgba(108, 189, 181, 0.6);
-  border-right: 1.5px solid rgba(108, 189, 181, 0.6);
-  content: '';
-  transform: translateY(-50%) rotate(45deg);
-}
-
-.direct-pulse {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 38px;
-  height: 3px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, transparent, var(--accent), #dbe8ff);
-  box-shadow:
-    0 0 12px var(--accent-glow),
-    0 0 4px var(--accent);
-  opacity: 0;
-  translate: 0 -50%;
-  animation: direct-pulse 2.8s var(--ease) infinite;
-}
-
-@keyframes direct-pulse {
-  0% {
-    left: 0;
-    opacity: 0;
-  }
-
-  15%,
-  80% {
-    opacity: 1;
-  }
-
-  100% {
-    left: calc(100% - 38px);
-    opacity: 0;
-  }
-}
-
-.direct-lock {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 1;
-  display: grid;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--card);
-  box-shadow:
-    inset 0 0 0 1px rgba(214, 165, 123, 0.42),
-    0 0 16px rgba(214, 165, 123, 0.14);
-  color: var(--warm);
-  place-items: center;
-  translate: -50% -50%;
-}
-
-.direct-lock svg {
-  width: 13px;
-  height: 13px;
-}
-
-.direct-stats {
-  display: grid;
-  gap: 10px;
-  grid-template-columns: 1fr 1fr;
-}
-
-.direct-stats li {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 7px 12px;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  background: rgba(243, 232, 215, 0.03);
-}
-
-.direct-stats b {
-  color: var(--text);
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-
-.direct-stats span {
-  overflow: hidden;
-  color: var(--text-3);
-  font-size: 12px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 /* ---- more work: a 7/5 then 5/7 bento, each card shaped like its art */
 .work-grid {
   margin-top: clamp(40px, 5vw, 72px);
-  grid-auto-rows: minmax(clamp(440px, 40vw, 520px), auto);
+}
+
+.work-tavern,
+.work-anatomy,
+.work-tuyi,
+.work-typebooks {
+  min-height: clamp(440px, 40vw, 520px);
 }
 
 .work-tavern,
@@ -1318,31 +1169,12 @@ html:not(.js) .chat-body > li {
   grid-column: span 5;
 }
 
-.work-tuyi {
-  background:
-    radial-gradient(
-      520px 280px at 22% 30%,
-      rgba(108, 189, 181, 0.09),
-      transparent 70%
-    ),
-    radial-gradient(
-      420px 240px at 88% 92%,
-      rgba(214, 165, 123, 0.05),
-      transparent 70%
-    ),
-    var(--card);
-}
-
+.work-tuyi,
 .work-typebooks {
   background:
     radial-gradient(
-      440px 260px at 78% 18%,
-      rgba(214, 165, 123, 0.08),
-      transparent 70%
-    ),
-    radial-gradient(
-      360px 240px at 12% 90%,
-      rgba(108, 189, 181, 0.06),
+      90% 60% at 50% 0%,
+      rgba(243, 232, 215, 0.035),
       transparent 70%
     ),
     var(--card);
@@ -1372,9 +1204,7 @@ html:not(.js) .chat-body > li {
   align-items: center;
   justify-content: center;
   height: auto;
-  min-height: 268px;
-  padding: clamp(32px, 4vw, 52px) clamp(28px, 4.5vw, 64px)
-    clamp(28px, 3.4vw, 40px);
+  padding: clamp(26px, 3vw, 36px) clamp(24px, 4vw, 48px) 4px;
 }
 
 .work-selector .card-text {
@@ -1559,115 +1389,117 @@ html:not(.js) .chat-body > li {
   display: flex;
   flex: 1;
   flex-direction: column;
-  justify-content: center;
-  padding: 26px 26px 4px;
-  transition: transform 0.6s var(--ease);
+  padding: 28px 28px 0;
 }
 
-.card:hover .visual {
-  transform: scale(1.015);
+.tb-meta,
+.tuyi-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--text-3);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
 }
 
-/* ---- Tuyi: a flange sheet whose Chinese notes turn into English in place */
+/* ---- Tuyi: a flange in thin lines whose Chinese notes turn English */
+@keyframes tuyi-sweep {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+
+  8%,
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes tuyi-flash {
+  0% {
+    fill: #c4ebe6;
+  }
+
+  100% {
+    fill: var(--text);
+  }
+}
+
 .tuyi {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: 16px;
-}
-
-.tuyi-hud {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 10px;
-}
-
-.tuyi-file,
-.tuyi-badge {
-  display: inline-flex;
-  min-width: 0;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(15, 13, 11, 0.72);
-  font-family: var(--mono);
-  font-size: 11px;
-  white-space: nowrap;
-}
-
-.tuyi-file {
-  padding: 4px 11px 4px 5px;
-  color: var(--text-2);
-}
-
-.tuyi-file-tag {
-  padding: 2px 6px;
-  border-radius: 999px;
-  background: rgba(108, 189, 181, 0.16);
-  color: var(--accent);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  gap: 18px;
 }
 
 .tuyi-prefix {
   display: inline-block;
+  overflow: hidden;
+  max-width: 0;
   color: var(--accent);
-  animation: tuyi-in 0.45s var(--ease) both;
+  opacity: 0;
+  transition:
+    max-width 0.5s var(--ease),
+    opacity 0.4s var(--ease);
+  vertical-align: bottom;
 }
 
-.tuyi-badge {
-  padding: 5px 12px;
-  border-color: rgba(214, 165, 123, 0.24);
-  color: var(--warm);
-  letter-spacing: 0.02em;
+.tuyi.en .tuyi-prefix {
+  max-width: 3ch;
+  opacity: 1;
+  transition-delay: 2.6s;
 }
 
-.tuyi-badge i {
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0.6;
+.tuyi-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
-@keyframes tuyi-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
+.tuyi-lang i {
+  width: 14px;
+  height: 1px;
+  background: var(--line-2);
+}
+
+.tuyi-lang span {
+  transition: color 0.4s var(--ease);
+}
+
+.tuyi:not(.en) .tuyi-lang .zh,
+.tuyi.en .tuyi-lang .en {
+  color: var(--text);
+}
+
+.tuyi.en .tuyi-lang span {
+  transition-delay: 2.6s;
 }
 
 .tuyi-sheet {
   position: relative;
-  overflow: hidden;
-  border: 1px solid rgba(108, 189, 181, 0.18);
-  border-radius: 12px;
-  background: #110f0d;
-  box-shadow:
-    inset 0 0 60px rgba(108, 189, 181, 0.05),
-    0 22px 44px -30px rgba(0, 0, 0, 0.9);
+  margin: auto -8px;
 }
 
-/* the CAD grid behind the drawing */
+/* a faint drafting grid that fades out before the card's edge */
 .tuyi-sheet::before {
   position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(108, 189, 181, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(108, 189, 181, 0.08) 1px, transparent 1px),
-    linear-gradient(rgba(108, 189, 181, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(108, 189, 181, 0.035) 1px, transparent 1px);
-  background-position: center;
-  background-size:
-    60px 60px,
-    60px 60px,
-    12px 12px,
-    12px 12px;
+  background-image: radial-gradient(
+    rgba(243, 232, 215, 0.09) 0.8px,
+    transparent 1px
+  );
+  background-size: 14px 14px;
   content: '';
-  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent);
-  mask-image: radial-gradient(closest-side, #000 55%, transparent);
+  inset: -12px 0;
+  -webkit-mask-image: radial-gradient(closest-side, #000 40%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 40%, transparent 100%);
   pointer-events: none;
 }
 
@@ -1676,54 +1508,17 @@ html:not(.js) .chat-body > li {
   display: block;
   width: 100%;
   height: auto;
+  overflow: visible;
 }
 
-.tuyi-frame {
-  fill: none;
-  stroke: rgba(243, 232, 215, 0.08);
-  stroke-width: 1;
-}
-
-.tuyi-ticks {
-  fill: none;
-  stroke: rgba(108, 189, 181, 0.5);
-  stroke-linecap: round;
-  stroke-width: 1.2;
-}
-
-.tuyi-center {
-  fill: none;
-  stroke: rgba(214, 165, 123, 0.38);
-  stroke-dasharray: 14 3 2 3;
-  stroke-width: 0.8;
+.tuyi svg * {
+  vector-effect: non-scaling-stroke;
 }
 
 .tuyi-lines {
   fill: none;
-  stroke: rgba(243, 232, 215, 0.62);
-  stroke-linecap: round;
-  stroke-width: 1.3;
-  transition: stroke 0.8s;
-}
-
-.tuyi-lines circle,
-.tuyi-lines rect,
-.tuyi-lines line {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition:
-    stroke-dashoffset 1.8s var(--ease),
-    fill 0.8s;
-}
-
-.tuyi.on .tuyi-lines circle,
-.tuyi.on .tuyi-lines rect,
-.tuyi.on .tuyi-lines line {
-  stroke-dashoffset: 0;
-}
-
-.tuyi-lines .tuyi-body {
-  fill: rgba(243, 232, 215, 0.025);
+  stroke: rgba(243, 236, 226, 0.5);
+  stroke-width: 1;
 }
 
 .tuyi-lines .tuyi-cut {
@@ -1731,350 +1526,223 @@ html:not(.js) .chat-body > li {
 }
 
 .tuyi-hatch {
-  stroke: rgba(108, 189, 181, 0.45);
-  stroke-width: 0.8;
+  stroke: rgba(243, 236, 226, 0.14);
+  stroke-width: 1;
 }
 
-.tuyi.done .tuyi-lines {
-  stroke: rgba(180, 210, 255, 0.88);
+.tuyi-center {
+  fill: none;
+  stroke: rgba(243, 236, 226, 0.13);
+  stroke-dasharray: 10 3 2 3;
+  stroke-width: 1;
 }
 
 .tuyi-hidden {
-  stroke: rgba(243, 232, 215, 0.3);
-  stroke-dasharray: 3 2;
-  stroke-width: 0.9;
+  stroke: rgba(243, 236, 226, 0.2);
+  stroke-dasharray: 3 3;
+  stroke-width: 1;
 }
 
-.tuyi-dims,
-.tuyi-leaders {
+.tuyi-dims {
   fill: none;
-  stroke: rgba(108, 189, 181, 0.55);
-  stroke-width: 0.8;
+  stroke: rgba(243, 236, 226, 0.22);
+  stroke-width: 1;
 }
 
 .tuyi-arrowhead {
-  fill: rgba(108, 189, 181, 0.78);
+  fill: rgba(243, 236, 226, 0.4);
+  stroke: none;
 }
 
-.tuyi-block {
-  fill: rgba(15, 13, 11, 0.65);
-  stroke: rgba(243, 232, 215, 0.26);
-  stroke-width: 0.9;
-}
-
-.tuyi-num,
-.tuyi-dwgno {
-  fill: var(--text-2);
+.tuyi-num {
+  fill: var(--text-3);
   font-family: var(--mono);
   font-size: 10.5px;
 }
 
-.tuyi-dwgno {
-  fill: var(--text-3);
-  font-size: 9.5px;
-  letter-spacing: 0.06em;
-}
-
-.tuyi-scan {
-  filter: drop-shadow(0 0 6px var(--accent));
-}
-
 .tuyi-note text {
-  fill: var(--warm);
   font-family: var(--mono), 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  font-size: 12px;
-  font-weight: 500;
-  transition:
-    fill 0.5s,
-    opacity 0.5s,
-    filter 0.5s;
-}
-
-.tuyi-note.tuyi-lg text {
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.tuyi-note.tuyi-sm text {
   font-size: 11px;
+  letter-spacing: 0.04em;
+  transition:
+    opacity 0.45s var(--ease),
+    transform 0.45s var(--ease),
+    filter 0.45s var(--ease);
 }
 
-.tuyi-note.en text {
+.tuyi-note .zh {
+  fill: var(--text-2);
+}
+
+.tuyi-note .en {
   fill: var(--text);
+  filter: blur(3px);
+  opacity: 0;
+  transform: translateY(5px);
 }
 
-.tuyi-note.live text {
-  fill: var(--accent);
+.tuyi.en .tuyi-note .zh {
+  filter: blur(3px);
+  opacity: 0;
+  transform: translateY(-5px);
+  transition-delay: var(--t);
 }
 
-.tuyi-note.flash text {
-  fill: #dbe8ff;
-  filter: drop-shadow(0 0 7px var(--accent));
+.tuyi.en .tuyi-note .en {
+  animation: tuyi-flash 1.1s var(--ease) var(--t) backwards;
+  filter: none;
+  opacity: 1;
+  transform: none;
+  transition-delay: var(--t);
 }
 
-.tuyi.reset .tuyi-note text {
-  animation: tuyi-in 0.5s var(--ease) both;
+/* the line that does the translating */
+.tuyi-beam {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  left: 0;
+  width: 1px;
+  background: linear-gradient(
+    transparent,
+    rgba(196, 235, 230, 0.95) 20%,
+    rgba(196, 235, 230, 0.95) 80%,
+    transparent
+  );
+  box-shadow: 0 0 14px 1px rgba(108, 189, 181, 0.55);
+  opacity: 0;
+  pointer-events: none;
 }
 
-.tuyi-ping {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 1.2;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: tuyi-ping 0.65s var(--ease) both;
+.tuyi-beam::before {
+  position: absolute;
+  top: 0;
+  right: 1px;
+  bottom: 0;
+  width: 90px;
+  background: linear-gradient(90deg, transparent, rgba(108, 189, 181, 0.07));
+  content: '';
 }
 
-@keyframes tuyi-ping {
-  from {
-    opacity: 1;
-    transform: scale(0.2);
-  }
-  to {
-    opacity: 0;
-    transform: scale(1.6);
-  }
+.tuyi.en .tuyi-beam {
+  animation: tuyi-sweep 2.6s linear;
 }
 
-/* Without script, show the drawing as it ends up. */
-html:not(.js) .tuyi-lines circle,
-html:not(.js) .tuyi-lines rect,
-html:not(.js) .tuyi-lines line {
-  stroke-dashoffset: 0;
-}
-
-/* ---- TypeBooks: an open page from a classic, typed live */
+/* ---- TypeBooks: a passage from a classic, set large and typed live */
 @keyframes blink {
   50% {
     opacity: 0;
   }
 }
 
+@keyframes tb-in {
+  from {
+    filter: blur(6px);
+    opacity: 0;
+  }
+}
+
 .tb {
-  position: relative;
-  z-index: 4;
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
 }
 
-.tb-hud {
-  display: flex;
+.tb-title {
+  overflow: hidden;
+  color: var(--text-2);
+  font-family: var(--serif);
+  font-size: 14px;
+  font-style: italic;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  animation: tb-in 0.7s var(--ease);
+}
+
+.tb-stats {
+  display: inline-flex;
+  flex-shrink: 0;
   align-items: baseline;
-  gap: 6px;
-  padding: 0 4px;
-  color: var(--text-3);
-  font-family: var(--mono);
-  font-size: 11px;
+  gap: 5px;
   font-variant-numeric: tabular-nums;
 }
 
-.tb-hud b {
+.tb-stats b {
   color: var(--text);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.tb-hud i {
-  padding: 0 4px;
-  font-style: normal;
-}
-
-.tb-dot {
-  width: 6px;
-  height: 6px;
-  align-self: center;
-  margin-right: 4px;
-  border-radius: 50%;
-  background: var(--warm);
-  box-shadow: 0 0 10px var(--warm);
-  animation: blink 2.4s ease-in-out infinite;
-}
-
-.tb-hud-end {
-  margin-left: auto;
-}
-
-/* the page, with the stack of pages under it */
-.tb-book {
-  position: relative;
-  display: flex;
-  flex: 1;
-  margin-right: 8px;
-  margin-bottom: 6px;
-}
-
-.tb-book::before,
-.tb-book::after {
-  position: absolute;
-  border: 1px solid rgba(243, 232, 215, 0.1);
-  border-radius: 4px 14px 14px 4px;
-  background: #14110f;
-  content: '';
-  inset: 0;
-}
-
-.tb-book::before {
-  translate: 8px 6px;
-  opacity: 0.55;
-}
-
-.tb-book::after {
-  translate: 4px 3px;
-}
-
-.tb-page {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 14px;
-  padding: 20px 28px 14px 34px;
-  border: 1px solid rgba(243, 232, 215, 0.15);
-  border-radius: 4px 14px 14px 4px;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(0, 0, 0, 0.42),
-      rgba(0, 0, 0, 0.12) 18px,
-      transparent 44px
-    ),
-    radial-gradient(
-      120% 90% at 70% 0%,
-      rgba(214, 165, 123, 0.05),
-      transparent 60%
-    ),
-    #1b1815;
-  box-shadow:
-    inset -1px 0 0 rgba(243, 232, 215, 0.14),
-    12px 18px 40px -18px rgba(0, 0, 0, 0.85),
-    0 0 36px -10px rgba(108, 189, 181, 0.1);
-  transition:
-    border-color 0.25s,
-    box-shadow 0.25s;
-}
-
-.card:hover .tb-page {
-  border-color: rgba(108, 189, 181, 0.32);
-}
-
-.tb-running {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 9px;
-  border-bottom: 1px solid rgba(243, 232, 215, 0.14);
-  color: rgba(214, 165, 123, 0.72);
-  font-family: var(--serif);
-  font-size: 11px;
-  font-style: italic;
-  letter-spacing: 0.04em;
-}
-
-.tb-running span:first-child {
-  overflow: hidden;
-  font-style: normal;
-  font-variant: small-caps;
-  letter-spacing: 0.1em;
-  text-overflow: ellipsis;
-  text-transform: lowercase;
-  white-space: nowrap;
-  animation: rise 0.5s var(--ease) both;
-}
-
-.book {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  color: rgba(185, 174, 159, 0.42);
-  font-family: var(--serif);
-  font-size: 18px;
-  font-variation-settings:
-    'opsz' 24,
-    'SOFT' 50;
-  -webkit-line-clamp: 7;
-  line-height: 1.62;
-  text-wrap: pretty;
-  animation: rise 0.6s var(--ease) both;
-}
-
-.book::first-letter {
-  float: left;
-  margin: 5px 5px -12px 0;
-  color: var(--warm);
-  font-size: 3.15em;
-  font-variation-settings: 'opsz' 72;
   font-weight: 500;
-  line-height: 0.82;
-  text-shadow: 0 0 18px rgba(214, 165, 123, 0.32);
 }
 
-.book-done {
-  color: #f3ece2;
-  text-shadow: 0 0 14px rgba(243, 232, 215, 0.14);
+.tb-stats i {
+  width: 3px;
+  height: 3px;
+  margin: 0 5px;
+  border-radius: 50%;
+  background: var(--text-3);
+  align-self: center;
 }
 
-.book .caret {
+/* finished lines slide up and fade out at the top */
+.tb-window {
+  --lh: 1.6em;
   position: relative;
-  display: inline;
-  width: auto;
-  height: auto;
-  margin: 0;
-  background: none;
-  vertical-align: baseline;
-  animation: none;
+  overflow: hidden;
+  flex: 1;
+  min-height: calc(var(--lh) * 5);
+  font-family: var(--serif);
+  font-size: 24px;
+  -webkit-mask-image: linear-gradient(
+    transparent,
+    #000 24%,
+    #000 60%,
+    transparent 96%
+  );
+  mask-image: linear-gradient(transparent, #000 24%, #000 60%, transparent 96%);
+}
+
+.tb-text {
+  position: relative;
+  color: rgba(243, 236, 226, 0.2);
+  font-variation-settings:
+    'opsz' 36,
+    'SOFT' 50;
+  font-weight: 360;
+  letter-spacing: -0.005em;
+  line-height: var(--lh);
+  text-wrap: pretty;
+  transition:
+    transform 0.6s var(--ease),
+    opacity 0.6s var(--ease),
+    filter 0.6s var(--ease);
+  animation: tb-in 0.8s var(--ease);
+}
+
+.tb.leaving .tb-text {
+  filter: blur(6px);
+  opacity: 0;
+}
+
+.tb-done {
+  color: var(--text);
+}
+
+.tb-caret {
+  position: relative;
 }
 
 /* drawn outside the text flow, so the caret never splits a word */
-.book .caret::after {
+.tb-caret::after {
   position: absolute;
-  top: 0.12em;
+  top: 0.24em;
   left: -1px;
   width: 2px;
-  height: 1.15em;
+  height: 1.12em;
   border-radius: 1px;
   background: var(--accent);
-  box-shadow:
-    0 0 8px var(--accent),
-    0 0 16px rgba(108, 189, 181, 0.65);
+  box-shadow: 0 0 10px rgba(108, 189, 181, 0.8);
   content: '';
   animation: blink 1.05s steps(1) infinite;
-}
-
-.tb-folio {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: auto;
-  padding-top: 10px;
-  color: rgba(214, 165, 123, 0.62);
-  font-family: var(--serif);
-  font-size: 11px;
-  font-style: italic;
-}
-
-.tb-folio::before,
-.tb-folio i {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 1px;
-  content: '';
-}
-
-.tb-folio::before {
-  right: 0;
-  background: rgba(243, 232, 215, 0.12);
-}
-
-.tb-folio i {
-  background: linear-gradient(90deg, var(--warm), var(--accent));
-  box-shadow: 0 0 8px rgba(108, 189, 181, 0.45);
-  transition: width 0.25s var(--ease);
 }
 
 /* ---- contact */
@@ -2108,7 +1776,7 @@ html:not(.js) .tuyi-lines line {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 16px;
-  margin-top: clamp(20px, 3vw, 40px);
+  margin-top: clamp(10px, 1.4vw, 18px);
 }
 
 .mail {
@@ -2284,8 +1952,15 @@ html:not(.js) .tuyi-lines line {
     min-height: 440px;
   }
 
-  .work-tavern {
+  .work-tavern,
+  .work-tuyi,
+  .work-typebooks {
     min-height: 0;
+  }
+
+  .search-list {
+    flex: none;
+    height: 204px;
   }
 
   .work-tavern .shot {
@@ -2361,28 +2036,29 @@ html:not(.js) .tuyi-lines line {
     font-size: 14px;
   }
 
-  .nav nav a:first-child {
-    display: none;
-  }
-
   .nav-gh-label {
     display: none;
   }
 
   .visual {
-    padding: 20px 16px 4px;
+    padding: 22px 20px 0;
   }
 
-  .tb-page {
-    padding: 16px 18px 12px 24px;
+  .tb-window {
+    font-size: 19px;
   }
 
-  .book {
-    font-size: 16px;
+  .tuyi-sheet {
+    margin: auto -4px;
   }
 
-  .tuyi-badge {
-    display: none;
+  .tuyi-note text {
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+
+  .tuyi-num {
+    font-size: 14px;
   }
 
   .card-text,

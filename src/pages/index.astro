@@ -3,7 +3,6 @@ import AgentChat from '@/components/AgentChat';
 import Card from '@/components/Card.astro';
 import CardText from '@/components/CardText.astro';
 import Logo from '@/components/Logo.astro';
-import PrivacyCard from '@/components/PrivacyCard.astro';
 import GlintmailDemo from '@/components/GlintmailDemo';
 import SearchDemo from '@/components/SearchDemo';
 import TuyiDrawing from '@/components/TuyiDrawing';
@@ -100,7 +99,6 @@ const { glintmail: initialGlintmailStars, total: initialStars } =
         {NAME}
       </a>
       <nav aria-label="Main">
-        <a href="#glintmail">Glintmail</a>
         <a href="#contact">Contact</a>
         <a
           aria-label={`GitHub, ${initialStars} stars across all repositories`}
@@ -215,12 +213,6 @@ const { glintmail: initialGlintmailStars, total: initialStars } =
             <SearchDemo client:load />
             <CardText text="The index is on your own computer. Results show while you type, with no internet too.">
               Search that finds the mail.
-            </CardText>
-          </Card>
-          <Card class="ray-side ray-direct" step={2}>
-            <PrivacyCard />
-            <CardText text="No Electron bloat. No cloud proxy. Straight from your computer to your mail server.">
-              14 MB. Zero middlemen.
             </CardText>
           </Card>
         </div>

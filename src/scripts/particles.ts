@@ -68,16 +68,17 @@ void main() {
   vec2 side = vec2(-way.y, way.x) / (length(way) + 0.001);
   pos += side * sin(3.14159 * a) * (aRand.z - 0.5) * 260.0;
 
-  // the pointer pushes points away
+  // the pointer scatters and magnifies points; uPointer.z springs, so they snap back
   vec2 d = pos - uPointer.xy;
   float r = length(d);
-  float reach = 92.0;
+  float reach = 108.0;
   float push = exp(-r * r / (reach * reach)) * uPointer.z;
-  pos += d / (r + 0.001) * push * (24.0 + 70.0 * aRand.w) * (0.3 + 0.7 * max(a, b));
+  pos += d / (r + 0.001) * push * (28.0 + 76.0 * aRand.w) * (0.35 + 0.65 * max(a, b));
 
   float depth = s.z * 0.5 + 0.5;
   float size = mix(1.0 + 2.4 * aDust.z * aDust.z, uCell * (1.3 + 0.6 * aRand.w), a);
   size = mix(size, 1.4 + 1.8 * depth, b);
+  size += push * 2.2;
   gl_PointSize = max(1.0, size * uDpr);
 
   vec3 tint = mix(vec3(0.37, 0.70, 0.67), vec3(0.82, 0.63, 0.46), step(0.5, aRand.z));
@@ -86,7 +87,7 @@ void main() {
   float dustAlpha = pow(aRand.y, 6.0) * 0.62 * twinkle;
   vColor = mix(dustColor, aColor, a);
   vColor = mix(vColor, vec3(0.93, 0.89, 0.82), b);
-  vAlpha = mix(dustAlpha, 1.0, a);
+  vAlpha = mix(dustAlpha, 1.0, a) + push * 0.35;
   vAlpha = mix(vAlpha, 0.25 + 0.75 * depth, b);
 
   vec2 clip = pos / uRes * 2.0 - 1.0;
@@ -274,8 +275,10 @@ export function startParticles(canvas: HTMLCanvasElement) {
 
     const catBox = document.querySelector<HTMLElement>('[data-cat]');
     const sphereBox = document.querySelector<HTMLElement>('[data-sphere]');
-    const now = { a: reduce ? 1 : 0, b: 0, on: 0, tiltX: 0, tiltY: 0 };
-    const at = { x: -9999, y: -9999 };
+    const now = { a: reduce ? 1 : 0, b: 0, tiltX: 0, tiltY: 0 };
+    // the pointer's hole follows on a loose spring, so scattered points
+    // overshoot a little and settle back with some bounce
+    const at = { on: 0, vOn: 0, vx: 0, vy: 0, x: -9999, y: -9999 };
     let last = performance.now();
     const began = last;
     root.classList.add('fx-ready');
@@ -315,23 +318,30 @@ export function startParticles(canvas: HTMLCanvasElement) {
       now.a += (wantA - now.a) * follow;
       now.b += (wantB - now.b) * follow;
 
-      const quick = 1 - Math.exp(-dt * 9);
-      at.x += (pointer.x - at.x) * quick;
-      at.y += (pointer.y - at.y) * quick;
-      now.on += ((reduce ? 0 : pointer.on) - now.on) * (1 - Math.exp(-dt * 5));
-      const leanX = hover
-        ? (pointer.x / w - 0.5) * 0.7
-        : Math.sin(seconds * 0.5) * 0.22;
-      const leanY = hover
-        ? (pointer.y / h - 0.5) * -0.4
-        : Math.cos(seconds * 0.4) * 0.08;
-      const settle = 1 - Math.exp(-dt * 3);
-      now.tiltX += ((reduce || pointer.x < 0 ? 0 : leanX) - now.tiltX) * settle;
-      now.tiltY += ((reduce || pointer.y < 0 ? 0 : leanY) - now.tiltY) * settle;
-      if (!hover && !reduce) {
-        now.tiltX = leanX;
-        now.tiltY = leanY;
+      if (at.x < -5000 || reduce) {
+        at.x = pointer.x;
+        at.y = pointer.y;
+      } else {
+        at.vx += ((pointer.x - at.x) * 140 - at.vx * 15) * dt;
+        at.vy += ((pointer.y - at.y) * 140 - at.vy * 15) * dt;
+        at.x += at.vx * dt;
+        at.y += at.vy * dt;
       }
+      const wantOn = reduce ? 0 : pointer.on;
+      at.vOn += ((wantOn - at.on) * 70 - at.vOn * 7) * dt;
+      at.on = Math.min(1.4, Math.max(-0.3, at.on + at.vOn * dt));
+
+      // a 3D lean towards the pointer, over a slow idle sway
+      const sway = reduce ? 0 : 1;
+      const leanX = hover && pointer.x >= 0 ? (pointer.x / w - 0.5) * 0.65 : 0;
+      const leanY = hover && pointer.y >= 0 ? (pointer.y / h - 0.5) * -0.38 : 0;
+      const settle = 1 - Math.exp(-dt * 2.6);
+      now.tiltX += ((reduce ? 0 : leanX) - now.tiltX) * settle;
+      now.tiltY += ((reduce ? 0 : leanY) - now.tiltY) * settle;
+      const tiltX =
+        now.tiltX + sway * Math.sin(seconds * 0.37) * (hover ? 0.07 : 0.16);
+      const tiltY =
+        now.tiltY + sway * Math.cos(seconds * 0.29) * (hover ? 0.05 : 0.08);
 
       gl.uniform2f(u.res, w, h);
       gl.uniform1f(u.dpr, dpr);
@@ -339,8 +349,8 @@ export function startParticles(canvas: HTMLCanvasElement) {
       gl.uniform1f(u.a, now.a);
       gl.uniform1f(u.b, now.b);
       gl.uniform1f(u.scroll, scroll);
-      gl.uniform2f(u.tilt, now.tiltX, now.tiltY);
-      gl.uniform3f(u.pointer, at.x, at.y, now.on);
+      gl.uniform2f(u.tilt, tiltX, tiltY);
+      gl.uniform3f(u.pointer, at.x, at.y, at.on);
       if (catRect) {
         gl.uniform3f(
           u.cat,

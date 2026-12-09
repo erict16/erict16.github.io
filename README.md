@@ -22,12 +22,12 @@
 
 ## What is on the page
 
-| Part          | What you see                                                                                                                                                       |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Hero**      | About 30,000 points fly in and build the Glintmail icon. Move the pointer and they move out of the way. Scroll, and they drift apart as dust.                        |
-| **Glintmail**   | The demo film tips up as it comes into view. Below it, three cards you can use: an AI agent replying from the terminal, search as you type, and Send with an Undo. |
-| **More work** | The Drunken Dragon, the tap-changer 3D viewer, Tuyi, the DWG/DXF File Translator (a drawing whose labels change language), OLTC Selector, TypeBooks and 500 Words. |
-| **Say hello** | The points gather into a turning sphere beside the mail address.                                                                                                   |
+| Part          | What you see                                                                                                                                                                                        |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Hero**      | About 30,000 points fly in and build the Glintmail icon. Move the pointer and they move out of the way. Scroll, and they drift apart as dust.                                                       |
+| **Glintmail** | The demo film tips up as it comes into view. Below it, two cards side by side: an AI agent that drafts a full reply and sends it after a yes, and search as you type.                               |
+| **More work** | The Drunken Dragon, the tap-changer 3D viewer, Tuyi, the DWG/DXF File Translator (a line drawing whose labels turn from Chinese to English), TypeBooks (a classic typing itself) and OLTC Selector. |
+| **Say hello** | The points gather into a turning sphere beside the mail address.                                                                                                                                    |
 
 <table>
 <tr>

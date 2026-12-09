@@ -55,6 +55,32 @@ const MAILS: Mail[] = [
     time: 'Yesterday',
   },
   {
+    from: 'Jane Doe',
+    subject: 'Re: Delivery dates',
+    text: 'Thanks. Could the second batch follow before the end of the month?',
+    time: 'Wed',
+  },
+  {
+    file: true,
+    from: 'Li Ming',
+    subject: 'Revised drawings for the control cabinet',
+    text: 'The revised drawings add the cable entry on the left side.',
+    time: 'Wed',
+  },
+  {
+    file: true,
+    from: 'Northwind Billing',
+    subject: 'Invoice INV-0005 is paid',
+    text: 'We received your payment for invoice INV-0005. Thank you.',
+    time: 'Tue',
+  },
+  {
+    from: 'Daniel Ruiz',
+    subject: 'Site visit on Thursday',
+    text: 'I can meet you at the site on Thursday at 9.',
+    time: 'Mon',
+  },
+  {
     from: 'Priya Natarajan',
     subject: 'Meeting notes: Q4 planning',
     text: 'Notes from today. Q4 targets are confirmed.',
@@ -152,7 +178,7 @@ export default function SearchDemo() {
         />
       </label>
       <ul aria-live="polite" className="search-list">
-        {list.slice(0, 3).map((mail) => (
+        {list.slice(0, 6).map((mail) => (
           <li key={mail.subject}>
             <span className="search-from">
               <Marked text={mail.from} words={words} />
